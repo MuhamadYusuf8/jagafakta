@@ -64,7 +64,7 @@ export async function GET() {
     let tip = "💡 Sebelum membagikan informasi, selalu cek tanggal publikasi. Berita lama yang dibagikan ulang tanpa konteks sering disalahartikan sebagai berita baru.";
 
     try {
-      const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+      const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
       const tipResult = await model.generateContent(
         `Berikan satu tips literasi digital singkat (2-3 kalimat) dalam Bahasa Indonesia untuk membantu orang mengenali hoaks. Awali dengan emoji yang relevan. Fokus pada tips praktis sehari-hari. Jangan gunakan format markdown.`
       );

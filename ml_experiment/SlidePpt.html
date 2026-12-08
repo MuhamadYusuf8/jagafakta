@@ -1,0 +1,632 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>JagaFakta AI — Multi-Modal Hoax Detection &amp; Fact-Checking Engine</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#F8F9FC;--nv:#142B55;--b:#2457B8;--c:#3B6FD0;--cl:#2457B8;--s:#707987;--sl:#4A5362;--am:#F59E0B;--lt:#EAF1FC;--bd:#DCE3F0}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--n);font-family:Inter,system-ui,sans-serif;color:#252B36}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.s{position:absolute;inset:0;visibility:hidden;padding:125px 120px 90px;z-index:4}.s.on{visibility:visible}
+.hdr{position:absolute;left:0;top:0;width:100%;height:150px;pointer-events:none}
+.corner{position:absolute;left:0;top:0;width:150px;height:150px;background:var(--b);border-radius:0 0 150px 0}
+.strip{position:absolute;left:0;top:0;width:100%;height:14px;background:var(--nv);z-index:2}
+.lg{position:absolute;left:30px;top:30px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--b);font:800 22px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center}
+.bn{position:absolute;left:172px;top:30px;font:700 18px/46px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:var(--nv)}
+.k{font:700 20px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:var(--b)}
+.h{font:800 70px/1.08 'Plus Jakarta Sans',sans-serif;margin-top:12px;letter-spacing:-.01em;color:var(--nv)}
+.p{font-size:30px;line-height:1.5;color:var(--sl)}
+.g{background:#fff;border:1px solid var(--bd);border-radius:18px;box-shadow:0 2px 10px rgba(20,43,85,.07)}
+.a{position:absolute}.ov{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+.sw .wo{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em}.sw .wi{display:inline-block}
+.cv{padding:0}.blk{position:absolute;right:0;top:0;width:620px;height:100%;background:var(--b);border-radius:360px 0 0 0;display:flex;align-items:center;justify-content:center}
+.cvl{position:absolute;left:120px;top:0;height:100%;width:1080px;display:flex;flex-direction:column;justify-content:center}
+.stl{position:absolute;left:120px;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.stg{color:#fff;font:700 38px 'Plus Jakarta Sans',sans-serif;display:flex;gap:20px;align-items:baseline}.stg b{font:600 20px Inter,sans-serif;opacity:.7}
+.qa{font:800 150px 'Plus Jakarta Sans',sans-serif;color:#fff}
+.wm{display:flex;font:800 200px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:var(--nv)}.wm span{display:block;overflow:hidden}.wm i{display:block;font-style:normal}
+.tg{font:800 50px/1.15 'Plus Jakarta Sans',sans-serif;color:var(--nv);margin-top:34px}
+.chip{display:inline-block;padding:14px 28px;font-size:28px;font-weight:600;border-radius:99px}
+.lk{stroke:var(--b);stroke-width:3;opacity:.5}.dt{fill:var(--b);opacity:0}
+.node{padding:26px 30px;font-size:24px;color:var(--sl);line-height:1.4}.node b{display:block;font:700 32px 'Plus Jakarta Sans',sans-serif;color:var(--nv);margin-bottom:8px}
+.tag{font:700 18px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;padding:6px 16px;border-radius:99px;border:1px solid var(--b);color:var(--b);display:inline-block;background:#fff}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 8px 28px rgba(20,43,85,.14);background:#fff}
+.cap{font-size:20px;color:var(--s);margin-top:10px}
+.seg{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;font:700 21px 'Plus Jakarta Sans',sans-serif;color:#fff;transform-origin:left;padding:0 10px;text-align:center}
+.bar{position:relative;height:70px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--bd)}
+.row{height:48px;border-radius:10px;background:#E3E9F5;margin-bottom:14px}.dup{background:#FBD38D}
+.pill{display:inline-block;padding:12px 26px;border-radius:99px;font:600 23px 'Plus Jakarta Sans',sans-serif;border:1px solid var(--bd);background:#fff;color:var(--sl)}
+#ui{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;align-items:center;z-index:9;opacity:.7;transition:opacity .3s}#ui:hover{opacity:1}
+#ui button{background:#fff;border:1px solid var(--bd);color:var(--nv);border-radius:10px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+#ui span{font:600 14px Inter,sans-serif;color:var(--sl);min-width:54px;text-align:center}
+#pg{position:fixed;left:0;bottom:0;height:4px;background:var(--b);width:0;z-index:9;transition:width .6s}
+#nt{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);max-width:70vw;background:#fff;border:1px solid var(--bd);box-shadow:0 8px 28px rgba(20,43,85,.18);border-radius:14px;padding:14px 20px;font-size:16px;line-height:1.5;color:var(--sl);display:none;z-index:9}
+.st4{display:flex;gap:48px;margin-top:56px;font:700 20px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;color:var(--s)}.st4 b{color:var(--b);margin-right:10px}
+#bgc,#rg,.op{position:absolute;inset:0}#bgc{z-index:0;background:#3B6FD0}#rg{z-index:1}.r{position:absolute;left:50%;top:50%;border-radius:50%}
+#band{position:absolute;left:-240px;top:0;width:2400px;height:1500px;background:#F8F9FC;border-radius:50% 50% 0 0/150px 150px 0 0;z-index:2}
+#pn{position:absolute;left:0;top:0;z-index:3}
+#hd{position:absolute;left:0;top:0;width:100%;height:150px;z-index:5;pointer-events:none;opacity:0}
+#lgb{position:absolute;left:-220px;top:-220px;width:440px;height:440px;border-radius:50%;background:#fff;z-index:6;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 16px rgba(255,255,255,.22)}#lgb img{height:340px;display:block}
+.tb{position:absolute;left:420px;top:924px}.tb .cap{margin:0}.tb .st4{margin-top:10px}
+</style></head><body>
+<div id="pg"></div>
+<div id="stage">
+  <div id="bgc"></div>
+  <div id="rg">
+    <div class="r" style="width:1760px;height:1760px;margin:-880px 0 0 -880px;background:#2A5BBD"></div>
+    <div class="r" style="width:1320px;height:1320px;margin:-660px 0 0 -660px;background:#3569CB"></div>
+    <div class="r" style="width:940px;height:940px;margin:-470px 0 0 -470px;background:#234FA6"></div>
+    <div class="r" style="width:600px;height:600px;margin:-300px 0 0 -300px;background:#4A80DE"></div>
+  </div>
+  <div id="band"></div>
+  <div id="pn"></div>
+
+  <!-- P[0]: OPENING SPLASH -->
+  <section class="op"></section>
+
+  <!-- P[1] / S[0]: COVER -->
+  <section class="s cv">
+    <div class="cvl" style="left:420px;top:210px;height:600px;width:1340px">
+      <div class="k" style="color:#BFD3FF">AI-POWERED MULTI-MODAL FACT-CHECKING ENGINE</div>
+      <div class="wm" style="margin-top:12px;color:#fff;font-size:128px">
+        <span><i>J</i></span><span><i>A</i></span><span><i>G</i></span><span><i>A</i></span><span><i>F</i></span><span><i>A</i></span><span><i>K</i></span><span><i>T</i></span><span><i>A</i></span>
+      </div>
+      <div class="tg sw" style="color:#fff;font-size:38px;margin-top:22px">FROM VIRAL CLAIM TO TRANSPARENT VERDICT.</div>
+      <p class="p" style="color:#DCE8FF;margin-top:18px;font-size:25px;max-width:1020px">Indonesian multi-modal hoax intelligence built for President University · Artificial Intelligence (Dr. Deffa Rahadiyan, S.Si.)</p>
+    </div>
+    <div class="tb">
+      <p class="cap">JagaFakta AI · Hybrid Symbolic, DSS SAW, Deep ConvNet &amp; A* Graph Engine</p>
+      <div class="st4">
+        <span><b>01</b>SANITIZE</span>
+        <span><b>02</b>VERIFY</span>
+        <span><b>03</b>SYNTHESIZE</span>
+        <span><b>04</b>EXPLAIN</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- P[2] / S[1]: THE PROBLEM -->
+  <section class="s">
+    <div class="k up">THE PROBLEM</div>
+    <h2 class="h sw" style="max-width:960px">Indonesian misinformation outpaces manual checking.</h2>
+    <div class="a" style="left:120px;top:425px;width:820px">
+      <p class="p up">Viral WhatsApp forwards, edited screenshots, and short videos spread across dialects before editorial teams can respond.</p>
+      <p class="p up" style="margin-top:24px">Generic AI chatbots act as black boxes — offering fluent opinions without calibrated criteria weights or symbolic audit trails.</p>
+      <p class="p up" style="margin-top:24px">Manual verification takes hours to days, leaving citizens vulnerable to manipulated narratives.</p>
+    </div>
+    <div id="cloud"></div>
+  </section>
+
+  <!-- P[3] / S[2]: THE OLD WORKFLOW -->
+  <section class="s">
+    <div class="k up">THE OLD WORKFLOW</div>
+    <h2 class="h sw">Five fragmented steps. Zero audit trail.</h2>
+    <div id="old"></div>
+    <p class="p up a" style="left:120px;top:845px;width:1620px">Citizens bounce between WhatsApp forwards, unverified Google tabs, reverse image lookups, keyword regexes, and black-box chats — losing context, time, and mathematical accountability at every hand-off.</p>
+  </section>
+
+  <!-- P[4] / S[3]: THE SOLUTION -->
+  <section class="s">
+    <div class="k up">THE SOLUTION</div>
+    <h2 class="h sw" style="max-width:800px;font-size:68px">ONE PLATFORM. WHITE-BOX AI.</h2>
+    <p class="p up a" style="left:120px;top:465px;width:700px">JagaFakta AI unifies real-time Gemini fact grounding, Forward Chaining rules, SAW decision weighting, Week 12 ConvNet telemetry, and A* cluster tracing in a single auditable system.</p>
+    <div class="a" style="left:900px;top:240px;width:900px">
+      <div class="shot mk" style="padding:32px;background:#0F172A;color:#F8FAFC;border-color:#1E293B">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1E293B;padding-bottom:16px;margin-bottom:20px">
+          <span style="font:700 20px 'Plus Jakarta Sans',sans-serif;color:#60A5FA">🛡️ JagaFakta AI · Live VerdictCard</span>
+          <span style="background:#7F1D1D;color:#FECACA;padding:6px 14px;border-radius:99px;font:700 14px Inter,sans-serif">HOAKS TERDETEKSI · 87%</span>
+        </div>
+        <div style="background:#1E293B;border-radius:12px;padding:18px;margin-bottom:16px">
+          <div style="font:600 15px Inter,sans-serif;color:#94A3B8;margin-bottom:6px">DSS SAW CONFIDENCE BREAKDOWN (WEEK 7)</div>
+          <div style="display:flex;gap:8px;height:14px;border-radius:7px;overflow:hidden;margin-bottom:10px">
+            <div style="width:30%;background:#3B82F6"></div><div style="width:35%;background:#2563EB"></div><div style="width:15%;background:#60A5FA"></div><div style="width:10%;background:#F59E0B"></div><div style="width:10%;background:#10B981"></div>
+          </div>
+          <div style="font:400 14px Inter,sans-serif;color:#CBD5E1">C1 Source (30%) · C2 AI Match (35%) · C3 Neutrality (15%) · C4 Hoax DNA (10%) · C5 Consensus (10%)</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div style="background:#1E293B;border-radius:12px;padding:16px">
+            <div style="font:700 14px 'Plus Jakarta Sans',sans-serif;color:#FBBF24;margin-bottom:6px">🧬 HOAX DNA (WEEK 6 CF)</div>
+            <div style="font:400 14px Inter,sans-serif;color:#E2E8F0">• Urgency Rule R1: CF 0.85<br>• Unverified Authority R2: CF 0.78</div>
+          </div>
+          <div style="background:#1E293B;border-radius:12px;padding:16px">
+            <div style="font:700 14px 'Plus Jakarta Sans',sans-serif;color:#38BDF8;margin-bottom:6px">🧠 CONVNET TELEMETRY (W12)</div>
+            <div style="font:400 14px Inter,sans-serif;color:#E2E8F0">• Mode: 1D Text-CNN (F=3, K=64)<br>• Output Vol O = ⌊(W−F+2P)/S⌋+1</div>
+          </div>
+        </div>
+      </div>
+      <div class="cap up">Explainable Verdict interface — hybrid neural-symbolic audit panel</div>
+    </div>
+  </section>
+
+  <!-- P[5] / S[4]: HOW IT WORKS -->
+  <section class="s">
+    <div class="k up">HOW JAGAFAKTA WORKS</div>
+    <h2 class="h sw">One closed-loop pipeline, four stages.</h2>
+    <svg class="ov"></svg>
+  </section>
+
+  <!-- P[6] / S[5]: THE ECOSYSTEM -->
+  <section class="s">
+    <div class="k up">THE ECOSYSTEM</div>
+    <h2 class="h sw" style="font-size:64px;max-width:650px">Five AI engines around one hub.</h2>
+    <svg class="ov"></svg>
+  </section>
+
+  <!-- P[7] / S[6]: INGEST & SECURITY -->
+  <section class="s">
+    <div class="k up">INGESTION &amp; SECURITY · MODUL 09 &amp; 11</div>
+    <h2 class="h sw" style="font-size:64px">Multi-modal ingestion with defense-in-depth.</h2>
+    <div class="a" style="left:120px;top:330px;width:760px"><div id="src"></div></div>
+    <div class="a g" style="left:960px;top:310px;width:840px;padding:30px">
+      <div class="k" style="font-size:17px;letter-spacing:.14em;margin-bottom:22px">OWASP SANITIZATION SUITE · 6/6 INJECTION TESTS PASSED</div>
+      <div class="row lr" style="display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:600 19px Inter,sans-serif;color:var(--nv)"><span>XSS Script Tag Removal (&lt;script&gt;)</span><span class="tag" style="border-color:#16a34a;color:#16a34a;font-size:14px">BLOCKED</span></div>
+      <div class="row lr" style="display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:600 19px Inter,sans-serif;color:var(--nv)"><span>Event Handler Sanitizer (onerror=)</span><span class="tag" style="border-color:#16a34a;color:#16a34a;font-size:14px">BLOCKED</span></div>
+      <div class="row lr" style="display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:600 19px Inter,sans-serif;color:var(--nv)"><span>JavaScript URI Neutralizer (javascript:)</span><span class="tag" style="border-color:#16a34a;color:#16a34a;font-size:14px">BLOCKED</span></div>
+      <div class="row lr" style="display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:600 19px Inter,sans-serif;color:var(--nv)"><span>Null-Byte &amp; Control Char Purge (\0)</span><span class="tag" style="border-color:#16a34a;color:#16a34a;font-size:14px">BLOCKED</span></div>
+      <div class="row lr" style="display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:600 19px Inter,sans-serif;color:var(--nv)"><span>Upstash Redis Sliding Rate Limiter</span><span class="tag" style="border-color:var(--b);color:var(--b);font-size:14px">ACTIVE</span></div>
+      <div class="row lr" style="display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:600 19px Inter,sans-serif;color:var(--nv)"><span>SHA-256 Deduplication Key Cache</span><span class="tag" style="border-color:var(--b);color:var(--b);font-size:14px">&lt;5ms HIT</span></div>
+      <div class="cap">Verified via ml_experiment/test_security_sanitization.py &amp; src/lib/security.ts</div>
+    </div>
+  </section>
+
+  <!-- P[8] / S[7]: EXPERT SYSTEM & SAW DSS -->
+  <section class="s">
+    <div class="k up">SYMBOLIC &amp; DSS ENGINE · WEEK 6 &amp; WEEK 7</div>
+    <h2 class="h sw" style="font-size:64px">Transparent scoring from Expert Rules &amp; SAW.</h2>
+    <div id="flow" class="a" style="left:120px;top:290px"></div>
+    <div class="a" style="left:120px;top:430px;width:1080px">
+      <p class="p up" style="font-size:24px;margin-bottom:10px">SAW Confidence Weights — Vᵢ = Σ (wⱼ × rᵢⱼ), Σ wⱼ = 1.00 (Week 7)</p>
+      <div class="bar" id="b1"></div>
+      <p class="p up" style="font-size:24px;margin:34px 0 10px">Certainty Factor Combination — CF_comb = CF₁ + CF₂(1 − CF₁) (Week 6)</p>
+      <div class="bar" id="b2"></div>
+      <p class="cap up" style="margin-top:26px">Exact operational weights from src/lib/dssConfidence.ts &amp; Forward Chaining KNOWLEDGE_BASE in src/lib/expertSystem.ts.</p>
+    </div>
+    <div id="subj" class="a" style="left:1280px;top:410px;width:520px"></div>
+  </section>
+
+  <!-- P[9] / S[8]: WEEK 12 CNN ARCHITECTURE -->
+  <section class="s">
+    <div class="k up">DEEP LEARNING · WEEK 12 CONVNET</div>
+    <h2 class="h sw" style="font-size:64px">Two ConvNet modalities. Exact spatial math.</h2>
+    <div id="dual"></div><svg class="ov"></svg>
+    <div class="a" style="left:1330px;top:310px;width:470px">
+      <div class="shot mk" style="padding:24px;background:#fff">
+        <div class="k" style="font-size:15px;margin-bottom:14px">WEEK 12 LAYER TELEMETRY</div>
+        <div style="background:#EAF1FC;padding:12px 16px;border-radius:10px;margin-bottom:10px;font:600 17px 'Plus Jakarta Sans',sans-serif;color:var(--nv)">1. Conv1D / Conv2D Layer<div style="font:400 14px Inter,sans-serif;color:var(--sl);margin-top:4px">F=3 / 5×5 · Shared-weight n-gram &amp; edge filters</div></div>
+        <div style="background:#DBEAFE;padding:12px 16px;border-radius:10px;margin-bottom:10px;font:600 17px 'Plus Jakarta Sans',sans-serif;color:var(--nv)">2. BatchNorm + ReLU + MaxPool<div style="font:400 14px Inter,sans-serif;color:var(--sl);margin-top:4px">Downsampling O = ⌊(W − F + 2P) / S⌋ + 1</div></div>
+        <div style="background:#EFF6FF;padding:12px 16px;border-radius:10px;margin-bottom:10px;font:600 17px 'Plus Jakarta Sans',sans-serif;color:var(--nv)">3. Flatten + FC + Dropout(0.3)<div style="font:400 14px Inter,sans-serif;color:var(--sl);margin-top:4px">Sigmoid output · Receptive Field RF = 1 + L(K−1)</div></div>
+        <div style="background:#142B55;color:#fff;padding:12px 16px;border-radius:10px;font:600 16px Inter,sans-serif;text-align:center">Text-CNN Params: 14,465 · Colab Best F1: 1.00</div>
+      </div>
+      <div class="cap up">Implemented in src/lib/cnnAnalysis.ts &amp; FakeNewsClassifierCNN</div>
+    </div>
+  </section>
+
+  <!-- P[10] / S[9]: GRAPH SEARCH WEEK 4 -->
+  <section class="s">
+    <div class="k up">HOAX NETWORK · WEEK 4 SEARCH</div>
+    <h2 class="h sw" style="font-size:64px">From Dijkstra to A* across 28 clusters.</h2>
+    <div id="loaS" class="a" style="left:120px;top:300px;width:540px"></div>
+    <div id="doc" class="a g" style="left:720px;top:280px;width:470px;height:660px;border-radius:14px;background:#f8fafc;padding:38px"></div>
+    <div class="a" style="left:1260px;top:320px;width:540px">
+      <div class="shot mk" style="padding:26px;background:#0F172A;color:#F8FAFC">
+        <div class="k" style="color:#60A5FA;font-size:15px;margin-bottom:14px">GRAPH TRAVERSAL COMPARISON</div>
+        <div style="font:600 18px Inter,sans-serif;margin-bottom:10px;color:#E2E8F0">Edge Weight: w = 1 − strength</div>
+        <div style="background:#1E293B;padding:14px;border-radius:10px;margin-bottom:12px;font:400 16px Inter,sans-serif;color:#CBD5E1"><strong style="color:#FBBF24">Dijkstra:</strong> f(n) = g(n)<br>Blind uniform-cost expansion across all 7 categories.</div>
+        <div style="background:#1E3A8A;padding:14px;border-radius:10px;margin-bottom:14px;font:400 16px Inter,sans-serif;color:#EFF6FF"><strong style="color:#93C5FD">A* Search:</strong> f(n) = g(n) + h(n)<br>Admissible h(n) = 0.1 (same category) / 0.8 (cross). Prunes irrelevant nodes.</div>
+        <div style="font:600 15px Inter,sans-serif;color:#34D399">✓ Identifies Super-Spreader Bridges Across 7 Categories</div>
+      </div>
+      <div class="cap up">Live graph pathfinding — /jaringan-hoaks &amp; src/lib/graphSearch.ts</div>
+    </div>
+  </section>
+
+  <!-- P[11] / S[10]: 6-MODEL ML BENCHMARK -->
+  <section class="s">
+    <div class="k up">ML BENCHMARK · WEEK 9–12</div>
+    <h2 class="h sw" style="font-size:64px">Six models benchmarked on Indonesian NLP.</h2>
+    <div id="fun" class="a" style="left:120px;top:310px;width:820px"></div>
+    <div class="a" style="left:1010px;top:300px;width:790px">
+      <div class="shot mk" style="padding:28px;background:#fff">
+        <div class="k" style="font-size:16px;margin-bottom:16px">PYTORCH &amp; SCIKIT-LEARN BENCHMARK SUMMARY</div>
+        <div style="font:600 21px Inter,sans-serif;color:var(--nv);margin-bottom:14px">Stratified Split: 70% Train · 15% Val · 15% Test</div>
+        <div style="font:400 19px Inter,sans-serif;color:var(--sl);line-height:1.6;margin-bottom:18px">
+          • <strong>Preprocessing:</strong> PySastrawi stemming + TF-IDF n-gram(1,2), 3,000 features<br>
+          • <strong>Models Tested:</strong> Naïve Bayes, Logistic Regression, SVM Linear, Random Forest, PyTorch DNN (3000→128→64→1), PyTorch Conv1D CNN<br>
+          • <strong>Artifacts Generated:</strong> 11 diagnostic PNG charts + <code>best_cnn_model.pt</code> + Colab Notebook
+        </div>
+        <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:16px;font:400 18px Inter,sans-serif;color:#92400E">
+          <strong>Scientific Note:</strong> Controlled dataset yields 1.00 F1 proof-of-concept; real noisy TurnBackHoax corpora target 85–94% F1 with IndoBERT fine-tuning.
+        </div>
+      </div>
+      <div class="cap up">Reproducible results in ml_experiment/output/hasil_komparasi_model.csv</div>
+    </div>
+  </section>
+
+  <!-- P[12] / S[11]: SYSTEM ARCHITECTURE -->
+  <section class="s">
+    <div class="k up">TECHNOLOGY</div>
+    <h2 class="h sw" style="font-size:66px">How JagaFakta AI is built.</h2>
+    <svg class="ov"></svg>
+    <div id="arch"></div>
+  </section>
+
+  <!-- P[13] / S[12]: WHY JAGAFAKTA -->
+  <section class="s">
+    <div class="k up">WHY JAGAFAKTA AI</div>
+    <h2 class="h sw" style="font-size:64px">Built for transparent verification, not black-box guesses.</h2>
+    <div id="cmp"></div>
+  </section>
+
+  <!-- P[14] / S[13]: ACADEMIC & CIVIC VALUE -->
+  <section class="s">
+    <div class="k up">CURRICULUM &amp; VALUE</div>
+    <h2 class="h sw" style="font-size:64px">Nine AI modules. One production system.</h2>
+    <div id="val"></div>
+  </section>
+
+  <!-- P[15] / S[14]: ROADMAP -->
+  <section class="s">
+    <div class="k up">ROADMAP</div>
+    <h2 class="h sw" style="font-size:66px">The future of JagaFakta AI.</h2>
+    <svg class="ov"></svg>
+    <div id="rm"></div>
+  </section>
+
+  <!-- P[16] / S[15]: CLOSING COVER -->
+  <section class="s cv">
+    <div class="cvl" style="left:260px;top:280px;width:1400px;height:620px;align-items:center;text-align:center">
+      <div class="tg sw" style="font-size:58px;margin-top:0">FROM VIRAL CLAIM TO VERIFIED TRUTH.</div>
+      <p class="p" style="margin-top:26px;font-size:28px">EXPLAINABLE AI FACT-CHECKING FOR INDONESIA · DR. DEFFA RAHADIYAN, S.SI.</p>
+      <div class="wm" style="font-size:90px;margin-top:36px"><span><i>JAGAFAKTA AI</i></span></div>
+      <div class="tag" style="margin-top:22px">Q&amp;A &amp; LIVE DEMO</div>
+    </div>
+  </section>
+
+  <div id="hd"><i class="corner"></i><i class="strip"></i><b class="lg">JF</b><span class="bn">JAGAFAKTA AI</span></div>
+  <div id="lgb"><img class="lgo" alt="President University"></div>
+</div>
+
+<div id="nt"></div>
+<div id="ui"><button id="pv">◀</button><span id="ct"></span><button id="nx">▶</button><button id="fs">⛶ Fullscreen</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const LOGO='data:image/jpeg;base64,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';
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],NS='http://www.w3.org/2000/svg';
+const NOTES=[
+  "Welcome to JagaFakta AI — our Indonesian multi-modal hoax detection and transparent fact-checking engine developed for Artificial Intelligence at President University under Dr. Deffa Rahadiyan, S.Si.",
+  "Misinformation in Indonesia spreads rapidly across WhatsApp, TikTok, and social feeds in local dialects. Generic LLMs act as black boxes while manual fact-checking takes hours or days.",
+  "Without an integrated platform, users and fact-checkers switch across five fragmented tools with zero auditability or explainable criteria scoring.",
+  "JagaFakta AI unifies Gemini fact grounding, Forward Chaining Expert Rules, SAW 5-criteria decision weighting, Week 12 ConvNet telemetry, and A* graph tracing inside one VerdictCard.",
+  "Every claim flows continuously through four closed-loop stages: Sanitize (OWASP security), Verify (multi-modal grounding), Synthesize (Expert+SAW+CNN), and Explain (interactive audit UI).",
+  "Five specialized AI modules orbit one central core: Week 6 Expert System, Week 7 SAW DSS, Week 12 ConvNet, Week 4 A* Graph Search, and Resilient Gemini + OWASP Security.",
+  "Multi-modal ingestion accepts Indonesian, Javanese, Sundanese, Malay, Batak, Tagalog, and English claims up to 3,000 chars, images, and videos — protected by a 6/6 verified XSS & null-byte sanitizer.",
+  "Our Hybrid White-Box Scoring replaces opaque AI probabilities: Forward Chaining evaluates IF-THEN Hoax DNA rules with Certainty Factor combination, feeding into SAW weights C1–C5.",
+  "Implementing Week 12 ConvNet theory: 1D Text-CNN scans n-gram spans while 2D Visual Forensics checks image splicing, computing exact spatial output volumes O and receptive field RF.",
+  "Our Week 4 Informed Search traces propagation routes across 28 seed hoax clusters and 7 categories. A* with admissible heuristics prunes irrelevant branches compared to blind Dijkstra.",
+  "All 6 benchmarked ML and PyTorch models achieved 1.00 F1 on our controlled Indonesian proof-of-concept dataset, accompanied by 11 diagnostic charts and real-world IndoBERT projections.",
+  "Under the hood, JagaFakta AI runs Next.js 16 + React 19, TypeScript Route Handlers, Supabase PostgreSQL, Upstash Redis caching/rate-limiting, Gemini 3.5/3.8 fallback, and Twilio/WhatsApp webhooks.",
+  "Compared to manual newsroom workflows, keyword filters, or generic chatbots, JagaFakta AI delivers sub-3-second verification with complete mathematical explainability.",
+  "Nine core AI curriculum topics — from Week 2 PEAS Agents through Week 12 ConvNets and AI Security — are directly realized as working modules in production.",
+  "Phase 1 is 100% live and verified (tsc clean, 6/6 security tests, 11 ML plots). Phase 2 scales WhatsApp Business and real Mafindo fine-tuning; Phase 3 adds IndoBERT & provincial live telemetry.",
+  "Thank you for your attention. We are ready for questions and a live demonstration of JagaFakta AI on localhost:3000 and Google Colab."
+];
+const S=$$('.s'),N=S.length+1,stage=$('#stage'),P=[$('.op'),...S];
+function el(p,cls,html,css){const d=document.createElement('div');d.className=cls;d.innerHTML=html||'';if(css)Object.assign(d.style,css);p.appendChild(d);return d}
+function svgn(p,t,at){const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e}
+function link(sv,a,b,tl,at,dur){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),l=svgn(sv,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'lk'});l.style.strokeDasharray=L;
+ tl.fromTo(l,{strokeDashoffset:L},{strokeDashoffset:0,duration:dur||.8,ease:'power2.inOut'},at);
+ const c=svgn(sv,'circle',{r:7,class:'dt',cx:a[0],cy:a[1]});const t0=at+(dur||.8);tl.set(c,{opacity:1},t0).fromTo(c,{attr:{cx:a[0],cy:a[1]}},{attr:{cx:b[0],cy:b[1]},duration:.9,ease:'power2.inOut'},t0).to(c,{opacity:0,duration:.25},t0+.9)}
+
+// split headline words once
+$$('.sw').forEach(e=>{e.innerHTML=e.textContent.trim().split(/\s+/).map(w=>`<span class="wo"><span class="wi">${w}</span></span>`).join(' ')});
+
+// ---------- static builds (S[1]..S[14]) ----------
+// S[1]: Problem chips
+const cloud=$('#cloud',S[1]);
+['WhatsApp Hoax','Deepfake Meme','Black-Box LLM','Hours Delay','No CF / SAW','Viral Panic','Missing Context'].forEach((t,i)=>el(cloud,'chip g a',t,{left:[1020,1360,1180,1450,1040,1380,1590][i]+'px',top:[320,415,520,635,725,805,295][i]+'px'}));
+
+// S[2]: Old workflow nodes
+const old=$('#old',S[2]);
+['WhatsApp','Google Tab','Image Search','Keyword Filter','Generic Chat'].forEach((t,i)=>{
+  el(old,'node g a old-n','<b>'+t+'</b>',{left:(120+i*350)+'px',top:'470px',width:'270px',textAlign:'center'});
+  if(i<4) el(old,'a old-x','✕',{left:(398+i*350)+'px',top:'505px',fontSize:'34px',color:'#F59E0B',width:'72px',textAlign:'center'});
+});
+
+// S[6]: Ingestion & security sources
+const src=$('#src',S[6]);
+[['Text & Regional Dialects','Indonesian, Javanese, Sundanese, Malay, Batak, Tagalog & English (≤3,000 chars)'],
+ ['Screenshot & Meme Upload','Base64 MIME validation + Sharp image normalization for 2D Forensics'],
+ ['Video & WhatsApp Webhook','Meta WABA & Twilio webhook ingestion returning cited Bahasa Indonesia verdicts']
+].forEach(x=>el(src,'node g up','<b>'+x[0]+'</b>'+x[1],{marginBottom:'26px'}));
+
+// S[7]: Expert System & SAW DSS bars
+$('#flow').innerHTML=['Claim Input','IF-THEN Rules (W6)','CF Combination','SAW Criteria (W7)','Final Confidence'].map(t=>`<span class="pill fl">${t}</span>`).join(' ');
+[['C2 AI Match 35%','var(--b)',35],['C1 Source 30%','var(--c)',30],['C3 Neutrality 15%','#142B55',15],['C4 DNA 10%','#D97706',10],['C5 Vote 10%','var(--s)',10]].reduce((o,x)=>{el($('#b1'),'seg s1',x[0],{left:o+'%',width:x[2]+'%',background:x[1]});return o+x[2]},0);
+[['Primary Rule CF₁ (0.70)','var(--b)',70],['Corroborating CF₂(1−CF₁) (+0.24)','var(--c)',24],['Residual Uncertainty','var(--s)',6]].reduce((o,x)=>{el($('#b2'),'seg s2',x[0],{left:o+'%',width:x[2]+'%',background:x[1]});return o+x[2]},0);
+$('#subj').innerHTML='<p class="p" style="font-size:22px;margin-bottom:12px">Active Hoax DNA Rules (src/lib/expertSystem.ts)</p>'+['R1 · Urgency & Viral Forward','R2 · Unverified Fake Authority','R3 · Fear & Emotional Framing','R4 · Conspiracy Pattern','R5 · Sensational All-Caps / !!!','R6 · Out-of-Context Archive','R7 · Synthetic / Edited Claim','R8 · Credible Source Mitigation'].map(t=>`<div class="subj g" style="padding:10px 18px;border-radius:12px;font-size:21px;margin-bottom:10px">${t}</div>`).join('');
+
+// S[8]: Dual CNN Modalities (matching PRISM S[8] layout)
+const du=$('#dual');
+[['1D TEXT-CNN ENGINE',100,['Tokens × 64 Embed','Conv1D(K=64, F=3)','Max-Over-Time Pool','FC(64→1) Sigmoid','14,465 Params']],
+ ['2D VISUAL FORENSICS',880,['128×128×3 RGB Tensor','Conv2D(32, 5×5)','MaxPool(2×2)','Conv2D(64, 3×3)','Flatten(65,536)→FC']]
+].forEach((x)=>{
+  const p=el(du,'g a dp','<div class="k" style="font-size:17px;letter-spacing:.14em;margin-bottom:18px">'+x[0]+'</div>',{left:x[1]+'px',top:'330px',width:'380px',padding:'26px'});
+  x[2].forEach((lbl,i)=>el(p,'row'+(i==1?' dup':''),`<span style="display:block;line-height:48px;padding:0 16px;font:600 18px Inter,sans-serif;color:var(--nv)">${lbl}</span>`));
+});
+el(du,'g a eng','<b style="font:700 28px \'Plus Jakarta Sans\',sans-serif">Week 12<br>ConvNet</b>',{left:'560px',top:'400px',width:'240px',height:'200px',display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center'});
+['O = ⌊(W−F+2P)/S⌋+1','Params = (F²·D+1)·K','RF = 1 + L·(K−1)'].forEach((t,i)=>el(du,'pill a md',t,{left:(100+i*385)+'px',top:'740px',fontSize:'21px'}));
+el(du,'tag a dd','SPATIAL INVARIANCE & BOUNDARY FORENSICS',{left:'100px',top:'840px',borderColor:'#F59E0B',color:'#D97706'});
+el(du,'cap a',"Exact ConvNet formulas per Dr. Deffa Rahadiyan — Week 12 Slides 40–44",{left:'100px',top:'900px'});
+
+// S[9]: Graph Search (Week 4)
+$('#loaS').innerHTML=['28 Seed Hoax Clusters','Weighted Edges (1 − strength)','Heuristic h(n): 0.1 / 0.8','A* Priority Queue Open Set','Super-Spreader Bridge Trace'].map((t,i)=>`<div class="ls g" style="padding:16px 24px;margin-bottom:16px;font:600 25px 'Plus Jakarta Sans',sans-serif"><span style="color:var(--cl);margin-right:14px">${i+1}</span>${t}</div>`).join('');
+const dc=$('#doc');
+dc.innerHTML='<div class="k" style="font-size:16px;margin-bottom:24px">ADMISSIBLE A* PATH TRACE</div>'
+  +[{n:'vaksin (Kesehatan)',w:100},{n:'efek-samping (Cost 0.08)',w:85},{n:'konspirasi-global (Cost 0.14)',w:75},{n:'5g-chip (Teknologi, h=0.8)',w:95},{n:'SUPER-SPREADER ROOT',w:65}].map(it=>`<div class="dl" style="padding:12px 16px;background:#EAF1FC;border-left:5px solid var(--b);border-radius:8px;margin-bottom:18px;font:600 18px Inter,sans-serif;color:var(--nv);width:${it.w}%">${it.n}</div>`).join('')
+  +'<div class="dl" style="position:absolute;right:40px;bottom:40px;width:90px;height:90px;border-radius:50%;border:5px solid var(--b);display:flex;align-items:center;justify-content:center;font:800 22px Plus Jakarta Sans,sans-serif;color:var(--b)">A*</div>'
+  +'<div id="stamp" style="position:absolute;left:44px;bottom:56px;font:700 32px \'Plus Jakarta Sans\',sans-serif;color:#16a34a;border:4px solid #16a34a;padding:6px 18px;border-radius:8px;transform:rotate(-8deg)">OPTIMAL PATH</div>';
+
+// S[10]: 6-Model ML Benchmark Funnel bars
+const fn=$('#fun');
+[['CNN 1D (PyTorch · Week 12)','F1: 1.00 · ROC-AUC: 1.00'],
+ ['Deep Neural Network (PyTorch · Mod09)','F1: 1.00 · ROC-AUC: 1.00'],
+ ['SVM — Linear Kernel (Week 10)','F1: 1.00 · ROC-AUC: 1.00'],
+ ['Logistic Regression (Week 10)','F1: 1.00 · ROC-AUC: 1.00'],
+ ['Random Forest (Week 10)','F1: 1.00 · ROC-AUC: 1.00'],
+ ['Naïve Bayes (TF-IDF · Week 9)','F1: 1.00 · ROC-AUC: 1.00']
+].forEach((t,i)=>el(fn,'fb g',`<div style="display:flex;justify-content:space-between;font:700 20px 'Plus Jakarta Sans',sans-serif;color:var(--nv)"><span>${t[0]}</span><span style="color:var(--b)">${t[1]}</span></div>`,{width:(100-i*4)+'%',padding:'16px 24px',marginBottom:'14px',borderRadius:'12px',background:`rgba(36,87,184,${0.18 - i*0.02})`,borderColor:'rgba(36,87,184,.25)'}));
+el(fn,'cap up','Bar width highlights deep-to-classical architectural progression (all 6 models scored 1.00 on controlled dataset)',{marginBottom:'14px'});
+['PySastrawi Stemming','3,000 TF-IDF Features','best_cnn_model.pt'].forEach(t=>el(fn,'tag up',t,{marginRight:'10px',marginTop:'8px'}));
+
+// S[11]: Architecture
+const ar=$('#arch',S[11]);
+[['fe','Frontend UI','Next.js 16.2.6 · React 19 · Tailwind CSS · Recharts',120,470,320,170],
+ ['api','Next.js Route API','/api/check · /api/graph · /api/chat · Security Sanitizer',540,470,340,170],
+ ['sv','Hybrid AI Core','Expert Rules (W6) · SAW (W7) · ConvNet (W12) · A* (W4)',980,470,340,170],
+ ['db','Primary Storage','Supabase PostgreSQL ORM (fact_checks, app_stats)',1430,280,370,150],
+ ['ai','AI Grounding','Gemini 3.5 Flash-Lite → Gemini 3.8 Flash Fallback',1430,480,370,150],
+ ['ex','Cache & Channels','Upstash Redis Rate-Limit · Twilio/Meta WhatsApp',1430,680,370,150]
+].forEach(x=>{const e=el(ar,'node g a ab','<b style="font-size:27px">'+x[1]+'</b>'+x[2],{left:x[3]+'px',top:x[4]+'px',width:x[5]+'px',height:x[6]+'px'});e.id='a_'+x[0]});
+
+// S[12]: Comparison
+const cm=$('#cmp');
+el(cm,'g a pc','',{left:'1520px',top:'290px',width:'300px',height:'640px',background:'#fff',borderColor:'var(--b)',borderWidth:'2px'});
+['Manual Check','Keyword Filter','Generic LLM','JagaFakta AI'].forEach((t,i)=>el(cm,'a cc','<b style="font:700 28px \'Plus Jakarta Sans\',sans-serif;color:'+(i==3?'var(--b)':'var(--nv)')+'">'+t+'</b>',{left:(620+i*300)+'px',top:'320px',width:'300px',textAlign:'center'}));
+[['Response Latency','Hours to Days','Milliseconds','Seconds (Text)','< 3s Hybrid Cache'],
+ ['Scoring Transparency','Editorial Essay','None (Binary)','Black-Box Text','SAW C1–C5 + CF%'],
+ ['Multi-Modal Forensics','Manual Search','Text Only','Generic Vision','1D/2D ConvNet + Gemini'],
+ ['Network & Security','None','Regex Only','None','28-Node A* + OWASP 6/6']
+].forEach((r,j)=>{
+  el(cm,'a cr',r[0],{left:'120px',top:(420+j*120)+'px',font:"600 28px 'Plus Jakarta Sans',sans-serif"});
+  r.slice(1).forEach((v,i)=>el(cm,'a cr',v,{left:(620+i*300)+'px',top:(420+j*120)+'px',width:'300px',textAlign:'center',fontSize:'23px',color:i==3?'var(--nv)':'var(--s)',fontWeight:i==3?700:400}));
+});
+el(cm,'cap a cr',"Side-by-side comparison of algorithmic auditability and multi-modal readiness",{left:'120px',top:'930px'});
+
+// S[13]: Value & 9-Module Curriculum
+const vl=$('#val');
+[['Week 2 · PEAS Agents','Learning agent sensors, performance trust metrics & VerdictCard actuators'],
+ ['Week 4 · A* Graph Search','28 hoax topic clusters across 7 categories with super-spreader detection'],
+ ['Week 6 · Expert System','Forward chaining production rules & monotonic CF_combined inference'],
+ ['Week 7 · SAW Decision Support','5 weighted criteria replacing black-box confidence with explicit math'],
+ ['Week 9 & 10 · ML & DNN','Naïve Bayes, LR, SVM, Random Forest & PyTorch DNN (1.00 F1 proof)'],
+ ['Week 12 & Mod 09/11 · CNN & Sec','1D Text-CNN, 2D Visual Forensics, and 6/6 OWASP injection protection']
+].forEach((x,i)=>el(vl,'node g a vt','<b>'+x[0]+'</b>'+x[1],{left:(120+(i%3)*580)+'px',top:(330+Math.floor(i/3)*290)+'px',width:'540px',height:'250px'}));
+
+// S[14]: Roadmap
+const rm=$('#rm');
+[['LIVE','Phase 1 · Academic & Prod Baseline',['Next.js 16 + Supabase + Redis','Expert System (W6) + SAW (W7)','ConvNet 1D/2D Telemetry (W12)','A* 28-Cluster Graph (W4)','6-Model ML & 11 Charts (1.00 F1)','OWASP 6/6 Sanitization Pass']],
+ ['NEXT','Phase 2 · 3–6 Months',['IndoBERT Real-World Corpus','TurnBackHoax Live Sync (85–94% F1)','Full WhatsApp Media Fact-Bot','Regional Dialect Expansion']],
+ ['FUTURE','Phase 3 · 6–12 Months',['National Anti-Hoax API Gateway','Multi-Newsroom Verification Portal','Provincial Trend Alert Hooks','Real-Time Video Frame Forensics']]
+].forEach((x,i)=>{
+  el(rm,'a rn','',{left:(120+i*580)+'px',top:'470px',width:'28px',height:'28px',borderRadius:'50%',background:x[0]=='LIVE'?'var(--b)':'var(--s)'});
+  el(rm,'node g a rc','<span class="tag" style="margin-bottom:12px;'+(x[0]=='LIVE'?'':'border-color:var(--s);color:var(--sl)')+'">'+x[0]+'</span><b style="font-size:28px;margin-top:10px">'+x[1]+'</b>'+x[2].map(t=>'• '+t).join('<br>'),{left:(120+i*580)+'px',top:'540px',width:'520px',height:'410px',padding:'22px 28px',fontSize:'23px',lineHeight:'1.6'});
+});
+
+// ---------- animation scenes ----------
+const X={};
+// P[1] / S[0]: Cover
+X[0]=(tl,s)=>{
+  tl.from($$('.cvl .k',s),{y:20,opacity:0,duration:.5,ease:'power3.out'},.1)
+    .from($$('.wm i',s),{yPercent:105,duration:.7,stagger:.05,ease:'power3.out'},.25)
+    .from($$('.tg .wi',s),{yPercent:110,duration:.6,stagger:.05,ease:'power3.out'},.85)
+    .from($$('.cvl .p,.tb .cap,.st4',s),{y:20,opacity:0,duration:.6,stagger:.15,ease:'power3.out'},1.2);
+};
+X[0].own=1;
+
+// P[16] / S[15]: Closing
+X[15]=(tl,s)=>{
+  tl.from($$('.tg .wi',s),{yPercent:110,duration:.7,stagger:.06,ease:'power3.out'},.2)
+    .from($$('.cvl .p',s),{y:20,opacity:0,duration:.6},.85)
+    .from($$('.wm i',s),{yPercent:105,duration:.7,ease:'power3.out'},1.15)
+    .from($$('.cvl .tag',s),{opacity:0,y:16,duration:.5},1.6);
+};
+X[15].own=1;
+
+// P[2] / S[1]: Problem chips
+X[1]=(tl,s)=>{
+  $$('.chip',s).forEach((c,i)=>tl.from(c,{x:gsap.utils.random(-260,260),y:gsap.utils.random(-160,160),opacity:0,duration:.7,ease:'power3.out'},.5+i*.12));
+};
+
+// P[3] / S[2]: Old workflow
+X[2]=(tl,s)=>{
+  $$('.old-n',s).forEach((n,i)=>tl.from(n,{y:i%2?-260:260,x:i%2?80:-80,opacity:0,duration:.7,ease:'power3.out'},.5+i*.32));
+  tl.from($$('.old-x',s),{scale:0,opacity:0,duration:.4,stagger:.2,ease:'power3.out'},2.2)
+    .to($$('.old-n',s),{y:i=>i%2?-18:18,duration:.7,ease:'power2.inOut'},3.0);
+};
+
+// P[4] / S[3]: Solution — old tools collapse into VerdictCard
+X[3]=(tl,s)=>{
+  const cx=1350,cy=520;
+  ['WhatsApp','Google','Manual','Regex','Black-Box LLM'].forEach((t,i)=>{
+    const c=el(s,'chip g a',t,{left:cx-60+'px',top:cy+'px',zIndex:3});
+    tl.fromTo(c,{x:[-700,-200,-1100,-500,300][i],y:[-300,420,100,-250,420][i],opacity:0},{opacity:1,duration:.3},.2)
+      .to(c,{x:0,y:0,scale:.1,opacity:0,duration:1.2,ease:'power3.in'},.8+i*.15);
+  });
+};
+
+// P[5] / S[4]: How It Works 4-stage SVG pipeline
+X[4]=(tl,s)=>{
+  const sv=$('svg',s),xs=[260,690,1130,1560],y=520;
+  const L=['SANITIZE','VERIFY','SYNTHESIZE','EXPLAIN'];
+  const D=['OWASP XSS & null-byte guard','Gemini 3.5/3.8 + Redis cache','Expert CF + SAW + ConvNet','VerdictCard, A* & AI Chat'];
+  for(let i=0;i<3;i++) link(sv,[xs[i]+70,y],[xs[i+1]-70,y],tl,.9+i*.7,.7);
+  xs.forEach((x,i)=>{
+    const n=el(s,'a g',i+1,{left:x-70+'px',top:y-70+'px',width:'140px',height:'140px',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',font:"700 56px 'Plus Jakarta Sans',sans-serif",background:'var(--b)',color:'#fff',border:'none'});
+    const t=el(s,'a',`<b style="font:700 34px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;color:var(--nv)">${L[i]}</b><div style="font-size:24px;color:var(--sl);margin-top:10px">${D[i]}</div>`,{left:x-180+'px',top:y+110+'px',width:'360px',textAlign:'center'});
+    tl.from([n,t],{scale:.2,opacity:0,y:30,duration:.6,ease:'power3.out'},.5+i*.7);
+  });
+};
+
+// P[6] / S[5]: Ecosystem hub-and-spoke
+X[5]=(tl,s)=>{
+  const sv=$('svg',s),c=[1160,640];
+  const R=[['Expert System (W6)','Forward Chaining · CF Rules'],['SAW DSS (W7)','5-Criteria Weighted Utility'],['ConvNet (W12)','1D Text-CNN & 2D Visual'],['A* Graph (W4)','28 Clusters · Super-Spreaders'],['Gemini & Guard','Dual-Model + OWASP 6/6']];
+  R.forEach((r,i)=>{
+    const a=(-90+i*72)*Math.PI/180, p=[c[0]+Math.cos(a)*560,c[1]+Math.sin(a)*330];
+    link(sv,c,p,tl,1+i*.3,.8);
+    const n=el(s,'node g a',`<b style="font-size:25px">${r[0]}</b>${r[1]}`,{width:'340px',left:p[0]-170+'px',top:p[1]-48+'px',padding:'16px 22px',textAlign:'center',fontSize:'20px'});
+    tl.from(n,{scale:0,opacity:0,duration:.6,ease:'power3.out'},1.3+i*.3);
+  });
+  const h=el(s,'a g',"JF AI",{left:c[0]-110+'px',top:c[1]-110+'px',width:'220px',height:'220px',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',font:"700 44px 'Plus Jakarta Sans',sans-serif",background:'var(--b)',color:'#fff',border:'none'});
+  tl.from(h,{scale:0,duration:1,ease:'power3.out'},.4);
+};
+
+// P[7] / S[6]: Security rows
+X[6]=(tl,s)=>{tl.from($$('.lr',s),{x:80,opacity:0,duration:.5,stagger:.2,ease:'power3.out'},1.2)};
+
+// P[8] / S[7]: Expert System + SAW bars
+X[7]=(tl,s)=>{
+  tl.from($$('.fl',s),{y:30,opacity:0,duration:.5,stagger:.3,ease:'power3.out'},.4)
+    .from($$('.s1',s),{scaleX:0,duration:.7,stagger:.28,ease:'power3.out'},2.1)
+    .from($$('.s2',s),{scaleX:0,duration:.8,stagger:.35,ease:'power3.out'},3.6)
+    .from($$('.subj',s),{x:60,opacity:0,duration:.4,stagger:.1},2.6);
+};
+
+// P[9] / S[8]: Dual CNN Modalities + highlight pills
+X[8]=(tl,s)=>{
+  const sv=$('svg',s);
+  tl.from($$('.dp',s),{x:i=>i?300:-300,opacity:0,duration:1,ease:'power3.out'},.5).from($('.eng',s),{scale:0,duration:.8,ease:'power3.out'},1.2);
+  link(sv,[480,500],[560,500],tl,1.5,.5); link(sv,[880,500],[800,500],tl,1.5,.5);
+  tl.from($$('.md',s),{y:30,opacity:0,duration:.4,stagger:.2},2.1)
+    .to($$('.dup',s),{opacity:.4,duration:.4,yoyo:true,repeat:1},2.8)
+    .from($('.dd',s),{opacity:0,scale:.6,duration:.5,ease:'power3.out'},3.2)
+    .from($('.cap',$('#dual')),{opacity:0},3.4);
+  const md=$$('.md',s);
+  md.forEach((m,i)=>tl.to(m,{background:'#2457B8',color:'#fff',duration:.3},3.8+i*1.0).to(m,{background:'#fff',color:'var(--sl)',duration:.3},4.6+i*1.0));
+  tl.to(md[0],{background:'#2457B8',color:'#fff',duration:.3},6.9);
+};
+
+// P[10] / S[9]: Graph Search trace + Optimal Stamp
+X[9]=(tl,s)=>{
+  const L=$$('.ls',s);
+  tl.from(L,{x:-60,opacity:0,duration:.5,stagger:.25},.4)
+    .from($$('.dl',s),{scaleX:0,transformOrigin:'left',duration:.4,stagger:.15},1.2)
+    .from($('#stamp',s),{scale:1.2,opacity:0,duration:.5,ease:'power3.out'},3.1);
+  L.forEach((l,i)=>tl.to(l,{borderColor:'#2457B8',background:'#EAF1FC',duration:.3},.7+i*.6));
+};
+
+// P[11] / S[10]: ML Benchmark horizontal bars
+X[10]=(tl,s)=>{tl.from($$('.fb',s),{scaleX:0,transformOrigin:'left',duration:.7,stagger:.22,ease:'power3.out'},.4)};
+
+// P[12] / S[11]: Tech Architecture diagram + animated links
+X[11]=(tl,s)=>{
+  const sv=$('svg',s),g=id=>$('#a_'+id,s);
+  const P2=(a,b)=>{const A=g(a),B=g(b);return[[A.offsetLeft+A.offsetWidth,A.offsetTop+A.offsetHeight/2],[B.offsetLeft,B.offsetTop+B.offsetHeight/2]]};
+  tl.from($$('.ab',s),{opacity:0,y:40,duration:.6,stagger:.28,ease:'power3.out'},.4);
+  [['fe','api'],['api','sv'],['sv','db'],['sv','ai'],['sv','ex']].forEach((e,i)=>{
+    const p=P2(e[0],e[1]); link(sv,p[0],p[1],tl,1.5+i*.45,.6);
+  });
+};
+
+// P[13] / S[12]: Comparison matrix
+X[12]=(tl,s)=>{
+  tl.from($$('.cc,.cr',s),{y:30,opacity:0,duration:.5,stagger:.06},.4)
+    .from($('.pc',s),{scaleY:0,transformOrigin:'top',duration:.8,ease:'power3.out'},.35);
+};
+
+// P[14] / S[13]: 6 curriculum cards
+X[13]=(tl,s)=>{tl.from($$('.vt',s),{y:40,opacity:0,duration:.75,stagger:.18,ease:'power3.out'},.45)};
+
+// P[15] / S[14]: Roadmap SVG horizontal timeline
+X[14]=(tl,s)=>{
+  const sv=$('svg',s);
+  link(sv,[134,484],[1700,484],tl,.5,2.0);
+  tl.from($$('.rn',s),{scale:0,duration:.5,stagger:.8,ease:'power3.out'},.8)
+    .from($$('.rc',s),{y:70,opacity:0,duration:.8,stagger:.8,ease:'power3.out'},1.0);
+};
+
+// ---------- engine ----------
+$$('.lgo').forEach(i=>i.src=LOGO);
+let W,H;
+function rs(){W=innerWidth;H=innerHeight;const k=Math.min(W/1920,H/1080);stage.style.transform=`translate(${-960*k}px,${-540*k}px) scale(${k})`}
+addEventListener('resize',rs);rs();
+
+S.forEach(s=>{s._n=s.children.length;s._v=$('svg',s);s._vn=s._v?s._v.childNodes.length:0});
+function clean(s){while(s.children.length>s._n)s.lastChild.remove();if(s._v)while(s._v.childNodes.length>s._vn)s._v.lastChild.remove()}
+let cur=-1,tl=null,busy=false;
+const D=1,IV='#F8F9FC';
+// 14 backdrop geometry rects for content slides P[2]..P[15]
+const R=[
+  [940,250,880,650,48],  // P[2] Problem
+  [80,410,1760,260,40],  // P[3] Old Workflow
+  [860,215,960,610,48],  // P[4] Solution
+  [100,390,1720,400,40], // P[5] How it works
+  [520,210,1300,720,48], // P[6] Ecosystem
+  [80,290,1760,560,40],  // P[7] Ingestion & Security
+  [80,270,1760,720,40],  // P[8] Expert System & SAW
+  [60,285,1800,660,40],  // P[9] ConvNet W12
+  [80,265,1760,700,40],  // P[10] Graph Search W4
+  [80,280,1760,650,40],  // P[11] ML Benchmark
+  [80,260,1760,640,40],  // P[12] Tech Architecture
+  [80,270,1760,690,40],  // P[13] Comparison
+  [80,300,1760,630,40],  // P[14] Value & 9 Modules
+  [80,430,1760,540,40]   // P[15] Roadmap
+];
+let intro=null;
+function ST(p){
+  const pn=(r,c,o)=>({x:r[0],y:r[1],width:r[2],height:r[3],borderRadius:r[4],backgroundColor:c,opacity:o});
+  if(p==0)return{dk:1,bg:'#3B6FD0',band:1100,hd:0,rg:1,pn:pn([1500,260,1500,560,48],'#2457B8',0),lg:{x:960,y:540,scale:1}};
+  if(p==1)return{dk:1,bg:'#142B55',band:900,hd:0,rg:0,pn:pn([300,230,1500,560,48],'#2457B8',1),lg:{x:230,y:330,scale:.46}};
+  if(p==N-1)return{bg:IV,band:-240,hd:0,rg:0,pn:pn([260,260,1400,640,60],'#EAF1FC',1),lg:{x:960,y:175,scale:.28}};
+  return{bg:IV,band:-240,hd:1,rg:0,pn:pn(R[p-2],'#EAF1FC',1),lg:{x:1812,y:76,scale:.22}};
+}
+function ui(n){$('#ct').textContent=(n+1)+' / '+N;$('#pg').style.width=((n+1)/N*100)+'%';$('#nt').textContent=n?NOTES[n-1]||'':''}
+function build(p,dl){
+  const t=gsap.timeline({delay:dl||0});
+  if(!p)return t;
+  const s=P[p],k=p-1;
+  if(!(X[k]&&X[k].own))t.from($$('.up',s),{y:30,opacity:0,duration:.6,stagger:.12,ease:'power3.out'},.2).from($$('.sw .wi',s),{yPercent:110,duration:.6,stagger:.05,ease:'power3.out'},.1).fromTo($$('.mk',s),{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.8,ease:'power3.out'},k==3?2.1:.6);
+  X[k]&&X[k](t,s);
+  return t;
+}
+function morph(m,p){
+  const T=ST(p),F=ST(cur),e='power3.inOut';
+  m.to('#pn',{...T.pn,duration:D,ease:e},0).to('#lgb',{...T.lg,duration:D,ease:e},0).to('#band',{y:T.band,duration:D,ease:e},0)
+   .to('#hd',{opacity:T.hd,duration:.5,ease:'power2.out'},T.hd?D*.5:0)
+   .to('#rg .r',{opacity:T.rg,scale:T.rg?1:1.15,duration:.7,ease:'power2.inOut',stagger:{each:.05,from:'end'}},0);
+  if(T.dk&&F.dk)m.to('#bgc',{backgroundColor:T.bg,duration:D,ease:e},0);else m.to('#bgc',{backgroundColor:T.bg,duration:.01},T.dk?0:D*.9);
+}
+function swap(n){
+  const o=P[cur];o.classList.remove('on');gsap.set(o,{clearProps:'all'});tl&&tl.revert();if(o._n!=null)clean(o);
+  P[n].classList.add('on');cur=n;tl=build(n,.25);ui(n);
+}
+function go(n){
+  n=Math.max(0,Math.min(N-1,n));if(n===cur||busy||cur<0)return;
+  if(intro){intro.progress(1);intro=null}
+  busy=true;
+  const o=P[cur],m=gsap.timeline({onComplete(){busy=false}});
+  m.to(o,{opacity:0,duration:.35,ease:'power2.in'},0).call(()=>swap(n),null,.35);
+  morph(m,n);
+}
+function init(){
+  if(cur>=0)return;cur=0;const T=ST(0);
+  gsap.set('#bgc',{backgroundColor:T.bg});gsap.set('#pn',T.pn);gsap.set('#lgb',T.lg);gsap.set('#band',{y:T.band});gsap.set('#hd',{opacity:0});
+  ui(0);
+  intro=gsap.timeline({onComplete(){intro=null}}).from('#rg .r',{scale:0,duration:1.1,stagger:{each:.14,from:'end'},ease:'power3.out'},.4).fromTo('#lgb',{opacity:0,scale:.6},{opacity:1,scale:1,duration:.9,ease:'power3.out'},1.0);
+}
+const nx=()=>go(cur+1),pv=()=>go(cur-1),fs=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('#nx').onclick=nx;$('#pv').onclick=pv;$('#fs').onclick=fs;
+document.addEventListener('fullscreenchange',()=>$('#fs').textContent=document.fullscreenElement?'✕ Exit fullscreen':'⛶ Fullscreen');
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();nx()}else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();pv()}else if(k=='Home')go(0);else if(k=='End')go(N-1);else if(k=='f'||k=='F')fs();else if(k=='n'||k=='N'){const t=$('#nt');t.style.display=t.style.display=='block'?'none':'block'}});
+document.fonts&&document.fonts.ready.then(init);setTimeout(init,1500);
+</script>
+</body></html>

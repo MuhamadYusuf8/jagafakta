@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Proyek Akhir — JagaFakta AI</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 0;
+    }
+    .no-print-bar {
+      position: sticky;
+      top: 0;
+      background: #0f172a;
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+    }
+    .btn-print {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .btn-print:hover {
+      background: #1d4ed8;
+    }
+    .container {
+      max-width: 920px;
+      margin: 30px auto;
+      background: #ffffff;
+      padding: 60px 75px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border-radius: 8px;
+    }
+    h1 {
+      font-size: 26px;
+      color: #0f172a;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 10px;
+      margin-top: 40px;
+    }
+    h2 {
+      font-size: 20px;
+      color: #1e40af;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-top: 32px;
+    }
+    h3 {
+      font-size: 16px;
+      color: #334155;
+      margin-top: 24px;
+    }
+    p, li {
+      font-size: 14.5px;
+      color: #334155;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th {
+      background: #f8fafc;
+      color: #1e40af;
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      line-height: 1.5;
+    }
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #f1f5f9;
+      color: #e11d48;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      margin: 18px 0;
+      padding: 12px 20px;
+      background: #eff6ff;
+      color: #1e40af;
+      border-radius: 0 6px 6px 0;
+    }
+    hr {
+      border: 0;
+      height: 1px;
+      background: #e2e8f0;
+      margin: 35px 0;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin: 15px 0;
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      .no-print-bar {
+        display: none !important;
+      }
+      .container {
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      h1, h2, h3 {
+        page-break-after: avoid;
+      }
+      table, pre, blockquote {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print-bar">
+    <div>
+      <strong style="font-size: 16px;">📄 JagaFakta AI — Laporan Proyek Akhir</strong>
+      <span style="opacity: 0.8; font-size: 13px; margin-left: 12px;">Mata Kuliah: Artificial Intelligence | President University</span>
+    </div>
+    <button class="btn-print" onclick="window.print()">
+      🖨️ Cetak / Simpan sebagai PDF (Ctrl + P)
+    </button>
+  </div>
+
+  <div class="container">
+    <h1 id="laporan-proyek-akhir">LAPORAN PROYEK AKHIR</h1>
+<h2 id="jagafakta-ai-sistem-deteksi-berita-hoaks-berbahasa-indonesia-berbasis-kecerdasan-buatan">JAGAFAKTA AI: Sistem Deteksi Berita Hoaks Berbahasa Indonesia Berbasis Kecerdasan Buatan</h2>
+<hr />
+<blockquote>
+<p><strong>Mata Kuliah:</strong> Artificial Intelligence<br />
+<strong>Dosen Pengampu:</strong> Dr. Deffa Rahadiyan, S.Si.<br />
+<strong>Institusi:</strong> President University<br />
+<strong>Tahun Akademik:</strong> 2025/2026</p>
+</blockquote>
+<hr />
+<h2 id="daftar-isi">DAFTAR ISI</h2>
+<ol>
+<li><a href="#bab-1">BAB 1 — Pendahuluan</a></li>
+<li><a href="#bab-2">BAB 2 — Landasan Teori</a></li>
+<li><a href="#bab-3">BAB 3 — Metodologi &amp; Arsitektur Sistem</a></li>
+<li><a href="#bab-4">BAB 4 — Hasil Eksperimen &amp; Evaluasi Model</a></li>
+<li><a href="#bab-5">BAB 5 — Kesimpulan &amp; Saran</a></li>
+<li><a href="#daftar-pustaka">Daftar Pustaka</a></li>
+</ol>
+<hr />
+<p><a id="bab-1"></a></p>
+<h1 id="bab-1-pendahuluan">BAB 1 — PENDAHULUAN</h1>
+<h2 id="11-latar-belakang">1.1 Latar Belakang</h2>
+<p>Indonesia saat ini berada di tengah krisis misinformasi yang memprihatinkan. Berdasarkan data Kementerian Komunikasi dan Informatika (Kominfo) RI, terdapat lebih dari <strong>12.000 konten hoaks</strong> yang telah diidentifikasi sejak 2018, dengan lonjakan signifikan selama periode pemilihan umum dan pandemi COVID-19. Platform perpesanan seperti WhatsApp menjadi wahana penyebaran hoaks yang paling dominan, mengingat penetrasi penggunanya mencapai 92% dari total populasi pengguna internet Indonesia (APJII, 2024).</p>
+<p>Dampak hoaks tidak sekadar gangguan informasional — ia bersifat destruktif secara sosial, politik, dan kesehatan publik. Kasus hoaks vaksin yang menyebabkan penolakan imunisasi massal, narasi kebencian berbasis SARA yang memicu konflik sosial, hingga penipuan investasi berkedok informasi palsu adalah manifestasi nyata dari ancaman ini. Masyarakat membutuhkan alat bantu cerdas yang dapat memverifikasi informasi secara cepat, akurat, dan mudah diakses.</p>
+<p>Perkembangan Kecerdasan Buatan (AI), khususnya dalam bidang <em>Natural Language Processing</em> (NLP), <em>Machine Learning</em> (ML), dan <em>Large Language Model</em> (LLM), membuka peluang untuk membangun sistem deteksi hoaks yang canggih. Teknik-teknik yang dipelajari sepanjang semester — mulai dari Teorema Bayes (Week 9), algoritma penelusuran graf A*/Dijkstra (Week 4), sistem pakar berbasis aturan (Week 6), sistem pendukung keputusan SAW (Week 7), hingga <em>Deep Neural Network</em> (Week 10) — dapat disinergikan menjadi satu ekosistem sistem cerdas yang komprehensif.</p>
+<p>Proyek <strong>JagaFakta AI</strong> lahir dari kebutuhan ini. Ia adalah sebuah aplikasi web deteksi hoaks berbahasa Indonesia yang tidak hanya menggunakan AI generatif modern (Google Gemini), tetapi juga mengintegrasikan secara eksplisit seluruh teknik AI klasik yang dikaji dalam mata kuliah ini — menjadikannya sebuah <em>proof of concept</em> akademik sekaligus produk nyata yang dapat digunakan masyarakat.</p>
+<h2 id="12-rumusan-masalah">1.2 Rumusan Masalah</h2>
+<p>Berdasarkan latar belakang di atas, rumusan masalah dalam proyek ini adalah:</p>
+<ol>
+<li>Bagaimana membangun sistem pendeteksi hoaks berbahasa Indonesia yang mengintegrasikan pendekatan <em>rule-based</em> (Expert System), <em>graph-based</em> (A*/Dijkstra), <em>decision support</em> (SAW/DSS), dan <em>machine learning</em> (Naïve Bayes, SVM, DNN) secara koheren?</li>
+<li>Bagaimana mengukur dan membandingkan kinerja lima model klasifikasi ML pada dataset hoaks berbahasa Indonesia menggunakan metrik Accuracy, Precision, Recall, F1-Score, dan ROC-AUC?</li>
+<li>Bagaimana arsitektur keamanan sistem dapat mencegah ancaman injeksi (<em>SQL injection</em>, <em>XSS</em>) sesuai prinsip <em>Defense-in-Depth</em> (Modul 09 &amp; 11)?</li>
+</ol>
+<h2 id="13-tujuan-penelitian">1.3 Tujuan Penelitian</h2>
+<ol>
+<li>Membangun dan mendeploy aplikasi web JagaFakta AI yang berfungsi penuh sebagai sistem deteksi hoaks berbahasa Indonesia.</li>
+<li>Mengeksplorasi dan mengimplementasikan pipeline ML lengkap: preprocessing NLP → TF-IDF → training 5 model → evaluasi komparatif.</li>
+<li>Menyelaraskan setiap fitur aplikasi dengan konsep AI akademik yang tertuang dalam silabus mata kuliah ini.</li>
+<li>Mendokumentasikan hasil eksperimen secara ilmiah untuk dapat diperbandingkan dan direproduksi.</li>
+</ol>
+<h2 id="14-batasan-masalah">1.4 Batasan Masalah</h2>
+<ol>
+<li>Dataset yang digunakan dalam eksperimen ML bersifat sintetis dan dihasilkan secara prosedural; analisis hasil mencakup diskusi tentang implikasi penggunaan data sintetis dibandingkan data anotasi nyata.</li>
+<li>Eksperimen ML berfokus pada klasifikasi biner (HOAKS vs. FAKTA) berbahasa Indonesia.</li>
+<li>Deployment aplikasi web berbasis Next.js 16 dengan dukungan server-side rendering dan REST API.</li>
+<li>Komponen AI generatif menggunakan Google Gemini API dengan <em>grounding</em> pencarian internet aktif.</li>
+</ol>
+<h2 id="15-deskripsi-sistem-model-agen-peas-week-2">1.5 Deskripsi Sistem — Model Agen PEAS (Week 2)</h2>
+<p>Sesuai dengan kerangka <strong>PEAS</strong> (<em>Performance Measure, Environment, Actuators, Sensors</em>) yang diformulasikan oleh Russell &amp; Norvig dan dibahas dalam Slide Week 2, JagaFakta AI dapat dideskripsikan sebagai berikut:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Komponen PEAS</th>
+<th style="text-align: left;">Deskripsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Performance Measure (Ukuran Kinerja)</strong></td>
+<td style="text-align: left;">Akurasi deteksi hoaks (F1-Score ≥ 90%), kecepatan respons (&lt; 5 detik untuk teks), kepuasan pengguna, dan cakupan verifikasi lintas topik</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Environment (Lingkungan)</strong></td>
+<td style="text-align: left;">Konten media sosial Indonesia (WhatsApp, Twitter/X, Facebook), berita online, narasi berbahasa Indonesia, Jawa, Sunda, dan Melayu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Actuators (Aktuator)</strong></td>
+<td style="text-align: left;">Antarmuka web Next.js, endpoint REST API (<code>/api/check</code>, <code>/api/graph</code>), respons JSON terstruktur, notifikasi hasil verifikasi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sensors (Sensor)</strong></td>
+<td style="text-align: left;">Input teks (max 3.000 karakter), input gambar (Base64), input video (URL/upload), Rule Engine Expert System, model Gemini LLM</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Jenis Agen:</strong> JagaFakta AI mengimplementasikan <strong>Learning Agent</strong> (Slide Week 2) — sebuah agen yang belajar dari lingkungannya. Komponen <em>performance element</em> adalah Gemini + DSS SAW, komponen <em>learning element</em> adalah model ML yang dilatih di atas dataset, komponen <em>critic</em> adalah metrik evaluasi (F1-Score, Confusion Matrix), dan komponen <em>problem generator</em> adalah sistem yang mengeksplorasi konten baru melalui pencarian grounding.</p>
+<hr />
+<p><a id="bab-2"></a></p>
+<h1 id="bab-2-landasan-teori">BAB 2 — LANDASAN TEORI</h1>
+<h2 id="21-kecerdasan-buatan-dan-agen-cerdas-week-2">2.1 Kecerdasan Buatan dan Agen Cerdas (Week 2)</h2>
+<p>Kecerdasan Buatan (<em>Artificial Intelligence</em>) didefinisikan sebagai cabang ilmu komputer yang berfokus pada pengembangan sistem yang mampu melakukan tugas-tugas yang, apabila dilakukan oleh manusia, akan dianggap membutuhkan kecerdasan (Russell &amp; Norvig, 2020). Dalam konteks proyek ini, agen cerdas (<em>intelligent agent</em>) adalah JagaFakta AI yang memproses persepsi dari lingkungan (konten media sosial) dan menghasilkan aksi (verdict hoaks/fakta) melalui fungsi agen: <code>f: Percept* → Action</code>.</p>
+<p><strong>Model PEAS</strong> menyediakan kerangka kerja sistematis untuk mendeskripsikan agen, sedangkan <strong>tipe agen</strong> yang paling relevan adalah <em>Goal-based Agent</em> (agen berbasis tujuan — mendeteksi hoaks) yang dikembangkan menjadi <em>Learning Agent</em> melalui pelatihan model ML.</p>
+<h2 id="22-algoritma-penelusuran-terinformasi-a-dijkstra-week-4">2.2 Algoritma Penelusuran Terinformasi — A* &amp; Dijkstra (Week 4)</h2>
+<p><strong>Dijkstra's Algorithm</strong> adalah algoritma pencarian jalur terpendek dengan fungsi evaluasi <code>f(n) = g(n)</code>, di mana <code>g(n)</code> adalah biaya aktual kumulatif dari node awal ke node <code>n</code>. Algoritma ini menjamin solusi optimal untuk graf berbobot non-negatif, namun bersifat <em>blind</em> (tidak menggunakan informasi tentang tujuan).</p>
+<p><strong>A* Search Algorithm</strong> memperluas Dijkstra dengan menambahkan fungsi heuristik, sehingga <code>f(n) = g(n) + h(n)</code>, di mana <code>h(n)</code> adalah estimasi biaya dari node <code>n</code> ke tujuan. Syarat keoptimalan A* mensyaratkan bahwa <code>h(n)</code> bersifat <strong>admissible</strong> — tidak pernah melebih-lebihkan biaya nyata (<code>h(n) ≤ h*(n)</code>). A* secara asimtotis lebih efisien daripada Dijkstra karena ia secara agresif memprioritaskan ekspansi node yang tampak menjanjikan.</p>
+<p><strong>Aplikasi di JagaFakta:</strong> Jaringan hoaks dimodelkan sebagai graf berbobot di mana:
+- <strong>Node</strong> = topik/kluster hoaks (Vaksin, 5G, Pemilu, dll.)
+- <strong>Edge dengan bobot</strong> = kekuatan relasi konten, dikonversi ke biaya traversal: <code>weight = 1 - strength</code>
+- A* mencari jalur penyebaran hoaks paling efisien antar topik
+- <strong>Super-Spreader Detection</strong> menggunakan <em>Degree Centrality</em> dan <em>Betweenness Centrality</em> berbasis Dijkstra</p>
+<h2 id="23-sistem-pakar-dan-inferensi-week-6">2.3 Sistem Pakar dan Inferensi (Week 6)</h2>
+<p><strong>Sistem Pakar</strong> (<em>Expert System</em>) adalah program komputer yang memodelkan pengetahuan dan penalaran seorang pakar domain untuk memecahkan masalah dalam domain tersebut. Komponen utama sistem pakar terdiri dari:
+1. <strong>Knowledge Base (Basis Pengetahuan):</strong> Kumpulan aturan IF-THEN yang dikodifikasi dari pengetahuan pakar.
+2. <strong>Working Memory (Memori Kerja):</strong> Representasi keadaan atau fakta saat ini yang sedang diproses.
+3. <strong>Inference Engine (Mesin Inferensi):</strong> Komponen yang memutuskan bagaimana aturan diterapkan pada fakta untuk menghasilkan kesimpulan baru.
+4. <strong>Explanation Facility:</strong> Kemampuan sistem untuk menjelaskan <em>mengapa</em> kesimpulan tertentu dicapai.</p>
+<p><strong>Forward Chaining</strong> adalah metode inferensi <em>data-driven</em> (berbasis data): dimulai dari fakta yang diketahui (teks input), kemudian secara sistematis mencocokkan kondisi aturan, dan akhirnya menghasilkan kesimpulan baru. Proses berlanjut hingga tidak ada aturan baru yang dapat diterapkan atau tujuan tercapai.</p>
+<p><strong>Certainty Factor (CF)</strong> adalah mekanisme penalaran di bawah ketidakpastian. Setiap aturan memiliki bobot keyakinan CF ∈ [0, 100]. Ketika dua aturan menghasilkan kesimpulan yang sama, CF dikombinasikan dengan formula:</p>
+<p>$$CF_{combined} = CF_1 + CF_2 \times \left(1 - \frac{CF_1}{100}\right)$$</p>
+<p><strong>Aplikasi di JagaFakta:</strong> <code>expertSystem.ts</code> mengimplementasikan 13 aturan IF-THEN (R1–R13) yang mendeteksi 9 pola manipulasi hoaks (Urgency, Authority Fake, Emotional Manipulation, Conspiracy, Fabricated Data, Clickbait, Outdated/Recycled, Out-of-Context, Misattribution) dengan nilai CF yang dikombinasikan menggunakan formula di atas.</p>
+<h2 id="24-sistem-pendukung-keputusan-saw-week-7">2.4 Sistem Pendukung Keputusan — SAW (Week 7)</h2>
+<p><strong>Sistem Pendukung Keputusan</strong> (<em>Decision Support System</em> / DSS) adalah sistem berbasis komputer yang membantu pengambil keputusan dalam mengelola informasi yang kompleks untuk mendukung pengambilan keputusan semi-terstruktur dan tidak terstruktur.</p>
+<p><strong>Simple Additive Weighting (SAW)</strong>, juga dikenal sebagai <em>Weighted Sum Model</em>, adalah metode DSS yang paling sederhana dan intuitif. Formula SAW:</p>
+<p>$$V_i = \sum_{j=1}^{n} w_j \cdot r_{ij}$$</p>
+<p>di mana:
+- $V_i$ = nilai preferensi alternatif $i$ (Confidence Score akhir)
+- $w_j$ = bobot kriteria $j$ (total bobot = 1,00)
+- $r_{ij}$ = nilai ternormalisasi kriteria $j$ untuk alternatif $i$</p>
+<p><strong>Normalisasi</strong> (untuk kriteria <em>benefit</em>, semakin tinggi semakin baik): $r_{ij} = x_{ij} / \max(x_j)$</p>
+<p><strong>Aplikasi di JagaFakta:</strong> Confidence Score akhir dihitung dari 5 kriteria:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th style="text-align: left;">Kriteria</th>
+<th style="text-align: center;">Bobot ($w_j$)</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">C1</td>
+<td style="text-align: left;">Kredibilitas Sumber Berita</td>
+<td style="text-align: center;">0,30</td>
+<td style="text-align: left;">Faktor terpenting dalam jurnalisme faktual</td>
+</tr>
+<tr>
+<td style="text-align: center;">C2</td>
+<td style="text-align: left;">Konsistensi Konten dengan Analisis AI</td>
+<td style="text-align: center;">0,35</td>
+<td style="text-align: left;">Keyakinan Gemini LLM sebagai backbone</td>
+</tr>
+<tr>
+<td style="text-align: center;">C3</td>
+<td style="text-align: left;">Netralitas Bahasa &amp; Sentimen</td>
+<td style="text-align: center;">0,15</td>
+<td style="text-align: left;">Bahasa provokatif adalah sinyal hoaks</td>
+</tr>
+<tr>
+<td style="text-align: center;">C4</td>
+<td style="text-align: left;">Inversi Pola Hoax DNA</td>
+<td style="text-align: center;">0,10</td>
+<td style="text-align: left;">Banyak pola hoaks → Confidence lebih rendah</td>
+</tr>
+<tr>
+<td style="text-align: center;">C5</td>
+<td style="text-align: left;">Konsensus Komunitas &amp; Validator</td>
+<td style="text-align: center;">0,10</td>
+<td style="text-align: left;">Validasi kolektif lintas pengguna</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Total</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"><strong>1,00</strong></td>
+<td style="text-align: left;">✓</td>
+</tr>
+</tbody>
+</table>
+<h2 id="25-probabilistik-dan-teorema-bayes-week-9">2.5 Probabilistik dan Teorema Bayes (Week 9)</h2>
+<p><strong>Teorema Bayes</strong> menyatakan:</p>
+<p>$$P(C | F) = \frac{P(F | C) \cdot P(C)}{P(F)}$$</p>
+<p>di mana $P(C|F)$ adalah probabilitas posterior kelas $C$ diberikan fitur $F$.</p>
+<p><strong>Naïve Bayes Classifier</strong> mengasumsikan independensi kondisional antar fitur:</p>
+<p>$$P(C | f_1, f_2, \ldots, f_n) \propto P(C) \cdot \prod_{i=1}^{n} P(f_i | C)$$</p>
+<p><strong>Multinomial Naïve Bayes</strong> sangat cocok untuk klasifikasi teks karena ia memodelkan distribusi frekuensi kata dalam dokumen, yang selaras dengan representasi TF-IDF.</p>
+<h2 id="26-machine-learning-untuk-klasifikasi-teks-week-10">2.6 Machine Learning untuk Klasifikasi Teks (Week 10)</h2>
+<h3 id="261-tf-idf-term-frequency-inverse-document-frequency">2.6.1 TF-IDF (Term Frequency-Inverse Document Frequency)</h3>
+<p>TF-IDF adalah metode representasi vektor teks yang menggabungkan:
+- <strong>TF</strong> (frekuensi term dalam dokumen): $TF(t,d) = \frac{f_{t,d}}{\sum_{t' \in d} f_{t',d}}$
+- <strong>IDF</strong> (invers frekuensi dokumen): $IDF(t,D) = \log\frac{|D|}{|{d \in D: t \in d}|}$
+- <strong>TF-IDF</strong>: $TFIDF(t,d,D) = TF(t,d) \times IDF(t,D)$</p>
+<h3 id="262-support-vector-machine-svm">2.6.2 Support Vector Machine (SVM)</h3>
+<p>SVM mencari <em>hyperplane</em> pemisah dengan margin maksimum antara dua kelas:</p>
+<p>$$\text{maximize} \quad \frac{2}{|w|} \quad \text{subject to} \quad y_i(w^T x_i + b) \geq 1$$</p>
+<p>Untuk data yang tidak terpisah secara linear, digunakan kernel trick untuk memetakan data ke ruang dimensi lebih tinggi.</p>
+<h3 id="263-logistic-regression">2.6.3 Logistic Regression</h3>
+<p>Menggunakan fungsi sigmoid untuk menghasilkan probabilitas kelas:</p>
+<p>$$\hat{y} = \sigma(w^T x + b) = \frac{1}{1 + e^{-(w^T x + b)}}$$</p>
+<p>Dioptimasi dengan <em>cross-entropy loss</em>: $L = -[y \log(\hat{y}) + (1-y)\log(1-\hat{y})]$</p>
+<h3 id="264-deep-neural-network-multi-layer-perceptron">2.6.4 Deep Neural Network / Multi-Layer Perceptron</h3>
+<p>DNN terdiri dari lapisan-lapisan neuron yang terhubung:
+- <strong>Aktivasi ReLU:</strong> $f(x) = \max(0, x)$ — mengatasi <em>vanishing gradient</em>
+- <strong>Dropout:</strong> Menonaktifkan neuron secara acak saat training dengan probabilitas $p$ — regularisasi untuk mencegah <em>overfitting</em>
+- <strong>Batch Normalization:</strong> Menormalkan input setiap lapisan untuk mempercepat konvergensi dan menstabilkan gradien</p>
+<h2 id="27-deep-learning-convolutional-neural-networks-cnn-week-12">2.7 Deep Learning — Convolutional Neural Networks (CNN - Week 12)</h2>
+<p>Convolutional Neural Network (CNN atau ConvNet) adalah arsitektur Deep Learning khusus yang dirancang untuk memproses data berstruktur spasial dan sekuensial (Slide Week 12 — Dr. Deffa Rahadiyan, S.Si.). Berbeda dengan MLP yang menghubungkan seluruh input ke seluruh neuron (<em>fully connected</em>), CNN mereduksi kompleksitas komputasi melalui dua prinsip utama:
+1. <strong>Local Connectivity:</strong> Setiap neuron hanya terhubung ke wilayah lokal kecil dari input (<em>receptive field</em>).
+2. <strong>Shared Weights (Parameter Sharing):</strong> Filter yang sama digeser (<em>convolved</em>) melintasi seluruh volume input, menghasilkan sifat <em>translation invariance</em>.</p>
+<p>Arsitektur dasar ConvNet terdiri dari tiga lapisan utama (Slide 11):
+- <strong>Convolutional Layer:</strong> Menghitung <em>dot product</em> antara kernel filter berukuran $F \times F$ dan sub-array input (Slide 15). Dimensi spasial output dihitung menggunakan formula (Slide 40):
+  $$O = \left\lfloor \frac{W - F + 2P}{S} \right\rfloor + 1$$
+  di mana $W$ adalah ukuran input, $F$ adalah ukuran filter, $P$ adalah <em>zero-padding</em>, dan $S$ adalah <em>stride</em>. Total parameter terpelajari per layer konvolusi dirumuskan sebagai (Slide 41):
+  $$\text{Params} = (F \times F \times D_{in} + 1) \times K$$
+  di mana $D_{in}$ adalah kedalaman input dan $K$ adalah jumlah filter.
+- <strong>Receptive Field Bertingkat:</strong> Untuk jaringan dengan $L$ layer konvolusi berukuran kernel $K$, ukuran receptive field efektif bertambah secara linear (Slide 44):
+  $$\text{Receptive Field} = 1 + L \times (K - 1)$$
+- <strong>Pooling Layer (Max Pooling &amp; Average Pooling):</strong> Digunakan untuk mereduksi dimensi spasial (<em>downsampling</em>) tanpa mengubah kedalaman (<em>depth</em>), memberikan ketahanan terhadap pergeseran posisi (<em>spatial invariance</em>) tanpa parameter terpelajari (Slide 49–52).
+- <strong>Flattening &amp; Fully-Connected Layer:</strong> Meratakan tensor aktivasi menjadi vektor 1D (Slide 53) untuk diteruskan ke layer Dense guna menghasilkan probabilitas klasifikasi akhir (Slide 54–55).</p>
+<h2 id="28-keamanan-sistem-ai-modul-09-11">2.8 Keamanan Sistem AI (Modul 09 &amp; 11)</h2>
+<p><strong>Defense-in-Depth</strong> adalah strategi keamanan berlapis yang memastikan bahwa jika satu lapisan pertahanan ditembus, lapisan berikutnya masih melindungi sistem. Komponen utamanya meliputi:
+- <strong>Perimeter Firewall &amp; WAF:</strong> Blokade ancaman eksternal sebelum mencapai aplikasi
+- <strong>Network Segmentation (DMZ):</strong> Pemisahan zona publik, DMZ, dan zona internal terlindungi
+- <strong>Input Validation &amp; Sanitization:</strong> Pembersihan input pengguna untuk mencegah <em>SQL Injection</em> dan <em>Cross-Site Scripting</em> (XSS)
+- <strong>Parameterized Queries:</strong> Mencegah SQLi dengan tidak pernah menginterpolasi input pengguna langsung ke string query</p>
+<hr />
+<p><a id="bab-3"></a></p>
+<h1 id="bab-3-metodologi-arsitektur-sistem">BAB 3 — METODOLOGI &amp; ARSITEKTUR SISTEM</h1>
+<h2 id="31-metodologi-penelitian">3.1 Metodologi Penelitian</h2>
+<p>Penelitian ini menggunakan pendekatan <strong>Design Science Research</strong> (DSR) yang dikombinasikan dengan <strong>eksperimen komparatif</strong> untuk evaluasi model ML. Metodologi terdiri dari empat fase:</p>
+<pre><code>Fase 1: Problem Identification → Analisis kebutuhan &amp; kajian literatur hoaks Indonesia
+Fase 2: Design &amp; Development  → Pembangunan sistem (ML Pipeline + Web App)
+Fase 3: Demonstration         → Deployment &amp; eksekusi eksperimen
+Fase 4: Evaluation            → Komparasi 5 model, analisis metrik, diskusi
+</code></pre>
+<h2 id="32-arsitektur-sistem-keseluruhan">3.2 Arsitektur Sistem Keseluruhan</h2>
+<p>JagaFakta AI mengimplementasikan arsitektur <strong>Multi-Layer Intelligent System</strong> dengan empat lapisan logika:</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│                    LAYER 4: PRESENTASI                          │
+│    Next.js 16 (App Router) · React Server Components           │
+│    TailwindCSS · Framer Motion · Canvas-based HoaxGraph        │
+└─────────────────────────────────────────────────────────────────┘
+                            ↕ REST API
+┌─────────────────────────────────────────────────────────────────┐
+│                 LAYER 3: LOGIKA BISNIS &amp; AI                     │
+│  Expert System (Forward Chaining)  |  DSS SAW Scoring          │
+│  Graph Search (A* / Dijkstra)      |  Security Sanitization    │
+│  Gemini Pro Multimodal             |  Rate Limiter (Redis)     │
+└─────────────────────────────────────────────────────────────────┘
+                            ↕ SDK
+┌─────────────────────────────────────────────────────────────────┐
+│               LAYER 2: PERSISTENSI DATA                         │
+│    PostgreSQL (Supabase) · Redis Cache (Upstash)               │
+│    Parameterized ORM · Row-Level Security · AES-256 at Rest    │
+└─────────────────────────────────────────────────────────────────┘
+                            ↕
+┌─────────────────────────────────────────────────────────────────┐
+│               LAYER 1: INFRASTRUKTUR &amp; KEAMANAN                 │
+│   Cloudflare WAF · Anti-DDoS · TLS 1.3 · DMZ Network Segment  │
+└─────────────────────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>Stack Teknologi:</strong>
+- <strong>Frontend:</strong> Next.js 16.2.6 (App Router), TypeScript, TailwindCSS 3, Framer Motion 11
+- <strong>Backend:</strong> Next.js API Routes (server-side), Supabase (PostgreSQL), Upstash Redis
+- <strong>AI Engine:</strong> Google Gemini Pro (multimodal), PyTorch 2.14 (ML eksperimen)
+- <strong>ML Libraries:</strong> scikit-learn 1.5, NLTK, PySastrawi, pandas, matplotlib, seaborn</p>
+<h2 id="33-diagram-alur-proses-utama-fact-check-request">3.3 Diagram Alur Proses Utama: Fact-Check Request</h2>
+<pre><code>User Submit Konten (Teks/Gambar/Video)
+         │
+         ▼
+   [1] Sanitasi Input (src/lib/security.ts)
+   • Strip HTML tags, event handlers, null bytes
+         │
+         ▼
+   [2] Rate Limiter (Redis Upstash)
+   • Max 10 req/menit per IP address
+         │
+         ▼
+   [3] Cache Lookup (Redis)
+   • Hash konten → lookup Redis
+   • Hit: Return langsung (is_cached: true)
+         │ Miss
+         ▼
+   [4] Expert System — Forward Chaining (Week 6)
+   • Cocokkan 13 aturan IF-THEN pada teks
+   • Hitung Certainty Factor (CF) per pola
+   • Output: HoaxDNA[] dengan CF%
+         │
+         ▼
+   [5] Gemini Pro Multimodal Analysis
+   • SYSTEM_INSTRUCTION + konten → JSON response
+   • verdict, confidence_score, sources, hoax_dna
+         │
+         ▼
+   [6] Merge Expert System + Gemini HoaxDNA
+   • Gabungkan pola lokal yang belum ada di Gemini output
+         │
+         ▼
+   [7] DSS SAW — Confidence Score Akhir (Week 7)
+   • C1(w=0.30): deriveSourceCredibility(sources)
+   • C2(w=0.35): Gemini confidence_score
+   • C3(w=0.15): analyzeLinguisticNeutrality(text)
+   • C4(w=0.10): deriveHoaxDNAScore(hoax_dna)
+   • C5(w=0.10): community_consensus (default 50)
+   • V_i = Σ(w_j × r_ij) → Final Score 0-100
+         │
+         ▼
+   [8] Simpan ke Supabase (Parameterized Insert)
+         │
+         ▼
+   [9] Cache Set (Redis, TTL 24 jam)
+         │
+         ▼
+   [10] Return Response JSON ke Client
+   • verdict, confidence_score (DSS), hoax_dna,
+     dss_breakdown, sources, explanation
+</code></pre>
+<h2 id="34-expert-system-knowledge-base-forward-chaining-week-6">3.4 Expert System: Knowledge Base &amp; Forward Chaining (Week 6)</h2>
+<p>Knowledge Base JagaFakta AI terdiri dari <strong>13 aturan (R1–R13)</strong> yang diklasifikasikan ke dalam 9 pola hoaks:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Aturan</th>
+<th style="text-align: left;">Pola</th>
+<th style="text-align: left;">Kondisi Utama (IF)</th>
+<th style="text-align: center;">CF Dasar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">R1</td>
+<td style="text-align: left;">URGENCY</td>
+<td style="text-align: left;">Kata urgensi ekstrem ("SEGERA!", "VIRAL!") + ≥2 tanda seru</td>
+<td style="text-align: center;">90</td>
+</tr>
+<tr>
+<td style="text-align: center;">R2</td>
+<td style="text-align: left;">URGENCY</td>
+<td style="text-align: left;">"sebelum dihapus" atau "forward ke semua"</td>
+<td style="text-align: center;">75</td>
+</tr>
+<tr>
+<td style="text-align: center;">R3</td>
+<td style="text-align: left;">AUTHORITY_FAKE</td>
+<td style="text-align: left;">Klaim otoritas (dokter/pejabat) tanpa sumber resmi</td>
+<td style="text-align: center;">85</td>
+</tr>
+<tr>
+<td style="text-align: center;">R4</td>
+<td style="text-align: left;">AUTHORITY_FAKE</td>
+<td style="text-align: left;">Mencatut WHO/Kemenkes/BPOM dengan kata "menyembunyikan"</td>
+<td style="text-align: center;">88</td>
+</tr>
+<tr>
+<td style="text-align: center;">R5</td>
+<td style="text-align: left;">EMOTIONAL_MANIPULATION</td>
+<td style="text-align: left;">Ancaman bahaya + target emosional (keluarga, anak)</td>
+<td style="text-align: center;">78</td>
+</tr>
+<tr>
+<td style="text-align: center;">R6</td>
+<td style="text-align: left;">EMOTIONAL_MANIPULATION</td>
+<td style="text-align: left;">Retorika kebencian terhadap pemerintah/elit</td>
+<td style="text-align: center;">72</td>
+</tr>
+<tr>
+<td style="text-align: center;">R7</td>
+<td style="text-align: left;">CONSPIRACY</td>
+<td style="text-align: left;">Kata konspirasi eksplisit (NWO, depopulasi, chip vaksin)</td>
+<td style="text-align: center;">88</td>
+</tr>
+<tr>
+<td style="text-align: center;">R8</td>
+<td style="text-align: left;">CONSPIRACY</td>
+<td style="text-align: left;">"disembunyikan media/pemerintah" + "kebenaran yang"</td>
+<td style="text-align: center;">76</td>
+</tr>
+<tr>
+<td style="text-align: center;">R9</td>
+<td style="text-align: left;">FABRICATED_DATA</td>
+<td style="text-align: left;">Statistik spesifik tanpa menyebut sumber</td>
+<td style="text-align: center;">65</td>
+</tr>
+<tr>
+<td style="text-align: center;">R10</td>
+<td style="text-align: left;">CLICKBAIT</td>
+<td style="text-align: left;">Judul sangat sensasional + teks pendek (&lt; 60 token)</td>
+<td style="text-align: center;">68</td>
+</tr>
+<tr>
+<td style="text-align: center;">R11</td>
+<td style="text-align: left;">OUTDATED_RECYCLED</td>
+<td style="text-align: left;">Klaim "terkini" tanpa penyebutan tanggal/tahun</td>
+<td style="text-align: center;">60</td>
+</tr>
+<tr>
+<td style="text-align: center;">R12</td>
+<td style="text-align: left;">OUT_OF_CONTEXT</td>
+<td style="text-align: left;">"beredar info"/"konon" tanpa link sumber</td>
+<td style="text-align: center;">65</td>
+</tr>
+<tr>
+<td style="text-align: center;">R13</td>
+<td style="text-align: left;">MISATTRIBUTION</td>
+<td style="text-align: left;">Klaim pernyataan tokoh + "padahal/sebenarnya"</td>
+<td style="text-align: center;">72</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Proses Forward Chaining:</strong>
+1. <strong>Inisialisasi Working Memory</strong> dengan teks input (fakta awal)
+2. <strong>Rule Matching:</strong> Periksa setiap aturan — jika SEMUA kondisi (AND logic) terpenuhi, aturan aktif
+3. <strong>CF Accumulation:</strong> Jika pola yang sama dipicu oleh beberapa aturan, kombinasikan CF: $CF_{new} = CF_1 + CF_2 \times (1 - CF_1/100)$
+4. <strong>Thresholding:</strong> Hanya pola dengan CF ≥ 50 yang dilaporkan
+5. <strong>Explanation Facility:</strong> Setiap pola dilengkapi justifikasi linguistik transparan</p>
+<h2 id="35-graf-hoaks-penelusuran-jalur-week-4">3.5 Graf Hoaks &amp; Penelusuran Jalur (Week 4)</h2>
+<p><strong>Model Graf Hoaks Indonesia:</strong>
+- <strong>27 Node</strong> mewakili kluster topik hoaks (Vaksin, COVID-19, Pemilu, 5G, PKI, dll.) di 7 kategori (Kesehatan, Teknologi, Politik, Ekonomi, Agama, Bencana, Sosial)
+- <strong>40 Edge berbobot</strong> merepresentasikan kekuatan relasi konten (strength 0.4–0.9)
+- <strong>Bobot traversal</strong> dikonversi: <code>weight = max(0.05, 1 - strength)</code> — sehingga relasi kuat = biaya rendah (penyebaran lebih mudah)</p>
+<p><strong>Fungsi Heuristik A* (Admissible):</strong></p>
+<pre><code>h(node, goal) = 0.1  jika node.category === goal.category  (dalam kluster)
+              = 0.8  jika node.category !== goal.category  (lintas kluster)
+</code></pre>
+<p>Heuristik ini admissible karena bobot edge minimum dalam graf adalah 0.05, sehingga $h(n) \leq h^*(n)$ selalu terjaga.</p>
+<p><strong>Super-Spreader Detection:</strong>
+- <strong>Degree Centrality</strong> (60% bobot): Jumlah koneksi langsung node
+- <strong>Betweenness Centrality</strong> (40% bobot): Seberapa sering node muncul dalam jalur terpendek antar node lain (dihitung via sampling Dijkstra pada 8 node pertama)
+- <strong>SpreadScore</strong> = 60% × (degree/max_degree) + 40% × (betweenness/max_betweenness)</p>
+<h2 id="36-pipeline-machine-learning-week-10">3.6 Pipeline Machine Learning (Week 10)</h2>
+<h3 id="361-dataset">3.6.1 Dataset</h3>
+<p>Dataset dibuat secara prosedural menggunakan <code>dataset_generator.py</code> dengan spesifikasi:
+- <strong>Total sampel:</strong> 1.400 (700 HOAKS + 700 FAKTA, balanced)
+- <strong>Sumber inspirasi topik:</strong> TurnBackHoax, Mafindo, Kominfo RI
+- <strong>Topik hoaks:</strong> Kesehatan, Politik, Ekonomi, Teknologi, Agama, Bencana
+- <strong>Variasi linguistik:</strong> Bahasa Indonesia formal, informal, campur kode, tanda baca emosional</p>
+<h3 id="362-preprocessing-nlp">3.6.2 Preprocessing NLP</h3>
+<p>Pipeline preprocessing diimplementasikan dalam fungsi <code>preprocess_text()</code> dengan <strong>5 tahap wajib</strong> sesuai Slide Week 10:</p>
+<pre><code>Input Teks Mentah
+      │
+      ▼  [1] Case Folding (lowercase)
+      │       e.g. &quot;VIRAL BEREDAR...&quot; → &quot;viral beredar...&quot;
+      │
+      ▼  [2] Cleansing: Hapus URL, mention (@), hashtag (#)
+      │       Hapus karakter non-alfanumerik (kecuali spasi)
+      │
+      ▼  [3] Tokenization: Split teks menjadi token individu
+      │       e.g. &quot;banjir wilayah jakarta&quot; → ['banjir','wilayah','jakarta']
+      │
+      ▼  [4] Stopword Removal (91 stopwords Bahasa Indonesia)
+      │       Catatan: &quot;tidak&quot;, &quot;bukan&quot;, &quot;jangan&quot;, &quot;belum&quot; DIPERTAHANKAN
+      │       karena bermakna semantis untuk negasi hoaks
+      │
+      ▼  [5] Stemming — PySastrawi (Slide Week 10: tahap wajib pipeline NLP)
+      │       Mengubah kata berimbuhan ke bentuk dasar (root word):
+      │       e.g. &quot;menyebarkan&quot; → &quot;sebar&quot;
+      │            &quot;penyebaran&quot;  → &quot;sebar&quot;
+      │            &quot;melaporkan&quot;  → &quot;lapor&quot;
+      │            &quot;dilaporkan&quot;  → &quot;lapor&quot;
+      │
+      ▼  Teks Bersih + Ter-stem
+</code></pre>
+<p><strong>Implementasi Stemmer PySastrawi:</strong></p>
+<pre><code class="language-python">from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
+# Diinisialisasi SEKALI di luar fungsi (load kamus ~1 detik)
+_stemmer = StemmerFactory().create_stemmer()
+
+def preprocess_text(text):
+    # ... cleansing &amp; tokenisasi ...
+    tokens_filtered = stopword_removal(tokens)
+    # Stemming tiap token ke bentuk dasar
+    tokens_stemmed = [_stemmer.stem(t) for t in tokens_filtered]
+    return &quot; &quot;.join(tokens_stemmed)
+</code></pre>
+<p><strong>Contoh output nyata dari pipeline:</strong>
+- <strong>SEBELUM:</strong> <code>"Data dari Kemendikbud RI menunjukkan bahwa BPBD melaporkan banjir di wilayah Jabodetabek akibat curah hujan tinggi..."</code>
+- <strong>SESUDAH:</strong> <code>"data kemendikbud ri tunjuk bpbd lapor banjir wilayah jabodetabek akibat curah hujan tinggi lebih normal..."</code>
+- <strong>Token (15 pertama):</strong> <code>['data', 'kemendikbud', 'ri', 'tunjuk', 'bpbd', 'lapor', 'banjir', 'wilayah', 'jabodetabek', 'akibat', 'curah', 'hujan', 'tinggi', 'lebih', 'normal']</code></p>
+<h3 id="363-feature-extraction-tf-idf">3.6.3 Feature Extraction: TF-IDF</h3>
+<p>Konfigurasi TF-IDF Vectorizer:
+- <strong>n-gram range:</strong> (1, 2) — unigram + bigram
+- <strong>max_features:</strong> 3.000 fitur teratas (berdasarkan TF-IDF global)
+- <strong>sublinear_tf:</strong> True — skala logaritmik TF untuk meredam term yang sangat sering
+- <strong>min_df:</strong> 2 — abaikan term yang muncul di &lt; 2 dokumen</p>
+<p>Dimensi matriks fitur akhir: <code>N × 3.000</code></p>
+<h3 id="364-arsitektur-dnn-pytorch">3.6.4 Arsitektur DNN (PyTorch)</h3>
+<pre><code>Input Layer    : 3.000 neuron (dimensi TF-IDF)
+                        │  Linear(3000 → 128)
+Hidden Layer 1 : 128 neuron → BatchNorm(128) → ReLU → Dropout(0.3)
+                        │  Linear(128 → 64)
+Hidden Layer 2 : 64 neuron  → BatchNorm(64)  → ReLU → Dropout(0.2)
+                        │  Linear(64 → 1)
+Output Layer   : 1 neuron → Sigmoid → P(HOAKS) ∈ [0,1]
+
+Loss Function  : Binary Cross-Entropy (BCELoss)
+Optimizer      : Adam (lr = 0.001, weight_decay = 1e-4)
+LR Scheduler   : StepLR (step_size = 5, gamma = 0.5)
+Epochs         : 20 | Batch Size: 32
+</code></pre>
+<p><strong>Justifikasi desain sesuai Slide Week 10:</strong>
+- Ukuran hidden layer 128 → 64 mengikuti pola "kelipatan 2" (Slide 65)
+- ReLU mengatasi <em>vanishing gradient</em> problem pada hidden layer (Slide 62–64)
+- Dropout (p=0.3, p=0.2) sebagai regularisasi mencegah overfitting (Slide 34, Week 10 DNN)
+- Batch Normalization menstabilkan distribusi internal per lapisan, mempercepat konvergensi (Slide 32–33, Week 10 DNN)</p>
+<h3 id="365-arsitektur-convolutional-neural-network-cnn-week-12">3.6.5 Arsitektur Convolutional Neural Network / CNN (Week 12)</h3>
+<p>Model CNN diimplementasikan menggunakan PyTorch untuk mengekstrak korelasi fitur n-gram lokal yang tidak mampu ditangkap oleh model linier maupun MLP biasa (Slide Week 12):</p>
+<pre><code>Input Volume   : Tensor (Batch, 1, 3000)
+                        │  Conv1d(in=1, out=32, K=5, S=1, P=2)
+Conv Layer 1   : 32 feature maps → BatchNorm1d(32) → ReLU
+                        │  MaxPool1d(K=2, S=2) — Downsampling 50%
+Pooling 1      : (Batch, 32, 1500)
+                        │  Conv1d(in=32, out=64, K=3, S=1, P=1)
+Conv Layer 2   : 64 feature maps → BatchNorm1d(64) → ReLU
+                        │  MaxPool1d(K=2, S=2) — Downsampling 50%
+Pooling 2      : (Batch, 64, 750)
+                        │  Flatten() (Slide 53)
+Flatten Layer  : Vektor 1D (48.000 fitur terlatar)
+                        │  Linear(48000 → 64) → ReLU → Dropout(0.3)
+FC Dense 1     : 64 neuron (Slide 54-55)
+                        │  Linear(64 → 1)
+Output Layer   : 1 neuron → Sigmoid → P(HOAKS) ∈ [0,1]
+
+Loss Function  : Binary Cross-Entropy (BCELoss)
+Optimizer      : Adam (lr = 0.001)
+Epochs         : 20 | Batch Size: 32
+</code></pre>
+<p><strong>Justifikasi Desain Sesuai Slide Week 12:</strong>
+1. <strong>Formula Dimensi Spasial (Slide 40):</strong> Pada Conv Layer 1, dengan $W=3000, F=5, P=2, S=1$, ukuran output spasial tetap terjaga: $O = \lfloor (3000 - 5 + 4)/1 \rfloor + 1 = 3000$.
+2. <strong>Max Pooling 2x2 Stride 2 (Slide 49–52):</strong> Mereduksi dimensi spasial dari 3000 menjadi 1500, lalu dari 1500 menjadi 750 piksel/fitur tanpa menambah parameter terpelajari, memberikan ketahanan invarian posisi (<em>spatial invariance</em>).
+3. <strong>Receptive Field (Slide 44):</strong> $RF = 1 + 2 \times (5 - 1) = 9$, memungkinkan neuron akhir melihat jendela konteks hingga 9 unit fitur leksikal sekaligus.
+4. <strong>Parameter Sharing (Slide 20):</strong> Bobot filter dibagi ke seluruh sekuens, mencegah ledakan parameter dibandingkan fully-connected murni.</p>
+<h2 id="37-arsitektur-keamanan-multi-tier-dmz-modul-09-11">3.7 Arsitektur Keamanan: Multi-Tier DMZ (Modul 09 &amp; 11)</h2>
+<pre><code> Internet / User Publik
+         │ HTTPS :443
+         ▼
+┌─────────────────────────┐
+│ TIER 1: Perimeter        │
+│ Cloudflare WAF           │
+│ Anti-DDoS | TLS 1.3      │
+│ IP Rate Limiting (Redis) │
+└───────────┬─────────────┘
+            │ Filtered Traffic
+            ▼
+┌─────────────────────────┐
+│ DMZ: Next.js API Gateway │
+│ /api/check: sanitizeInput│
+│ → HTML strip, null bytes │
+│ → kontrol karakter bersih│
+│ /api/graph: graph service│
+└───────────┬─────────────┘
+            │ Internal Only
+            ▼
+┌─────────────────────────────────────┐
+│ ZONE INTERNAL TERLINDUNGI           │
+│  PostgreSQL (Supabase)              │
+│  • Parameterized ORM (anti-SQLi)   │
+│  • Row Level Security (RLS)        │
+│  • AES-256 Encryption at Rest      │
+│  Redis (Upstash)                    │
+│  • Cache &amp; Rate-limit Registry     │
+│  Gemini API (Outbound-only TLS)    │
+└─────────────────────────────────────┘
+</code></pre>
+<p><strong>Mekanisme Anti-Injeksi:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ancaman</th>
+<th style="text-align: left;">Teknik Mitigasi</th>
+<th style="text-align: left;">Implementasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">XSS (Stored)</td>
+<td style="text-align: left;">Strip HTML tags</td>
+<td style="text-align: left;"><code>/&lt;[^&gt;]*&gt;/g → ' '</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">XSS (Reflected)</td>
+<td style="text-align: left;">Strip event handlers</td>
+<td style="text-align: left;"><code>/on\w+\s*=/gi → ''</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">SQL Injection</td>
+<td style="text-align: left;">Parameterized ORM</td>
+<td style="text-align: left;">Supabase <code>.insert({...})</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Null Byte Poisoning</td>
+<td style="text-align: left;">Strip control chars</td>
+<td style="text-align: left;"><code>/\0/g → ''</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">DoS / Brute Force</td>
+<td style="text-align: left;">Rate limiting Redis</td>
+<td style="text-align: left;">10 req/menit per IP</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oversized Payload</td>
+<td style="text-align: left;">Length validation</td>
+<td style="text-align: left;">Reject &gt; 3.000 chars (HTTP 400)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><a id="bab-4"></a></p>
+<h1 id="bab-4-hasil-eksperimen-evaluasi-model">BAB 4 — HASIL EKSPERIMEN &amp; EVALUASI MODEL</h1>
+<h2 id="41-konfigurasi-eksperimen">4.1 Konfigurasi Eksperimen</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Total dataset</td>
+<td style="text-align: left;">1.400 sampel</td>
+</tr>
+<tr>
+<td style="text-align: left;">Distribusi kelas</td>
+<td style="text-align: left;">700 HOAKS : 700 FAKTA (balanced)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pembagian data</td>
+<td style="text-align: left;">Train: 70% (980) · Validation: 15% (210) · Test: 15% (210)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Metode pembagian</td>
+<td style="text-align: left;">Stratified Split (seed = 42)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cross-validation</td>
+<td style="text-align: left;">5-Fold StratifiedKFold</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lingkungan</td>
+<td style="text-align: left;">Python 3.11, PyTorch 2.14 (CPU), scikit-learn 1.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hardware</td>
+<td style="text-align: left;">Intel/AMD CPU — no GPU (CPU-only eksperimen)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="42-tabel-komparasi-metrik-semua-model">4.2 Tabel Komparasi Metrik — Semua Model</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;">Accuracy</th>
+<th style="text-align: center;">Precision</th>
+<th style="text-align: center;">Recall</th>
+<th style="text-align: center;">F1-Score</th>
+<th style="text-align: center;">ROC-AUC</th>
+<th style="text-align: left;">Rujukan Teori</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Naïve Bayes (Multinomial)</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: left;">Week 9 — Teorema Bayes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Logistic Regression</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: left;">Week 10 — Sigmoid + Log-Loss</td>
+</tr>
+<tr>
+<td style="text-align: left;">SVM (Linear Kernel)</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: left;">Week 10 — Max-margin Hyperplane</td>
+</tr>
+<tr>
+<td style="text-align: left;">Random Forest</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: left;">Week 10 — Ensemble Bagging</td>
+</tr>
+<tr>
+<td style="text-align: left;">Deep Neural Network (MLP)</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: left;">Week 10 DNN — Dropout + BatchNorm</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Convolutional Neural Network (CNN)</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: left;"><strong>Week 12 CNN — Conv1D/2D + MaxPool</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="43-visualisasi-hasil-eksperimen">4.3 Visualisasi Hasil Eksperimen</h2>
+<p>Output eksperimen tersedia dalam folder <code>ml_experiment/output/</code> (total <strong>11 file visualisasi</strong>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File Visualisasi</th>
+<th style="text-align: left;">Deskripsi</th>
+<th style="text-align: left;">Relevansi Akademik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>01_eda_distribusi.png</code></td>
+<td style="text-align: left;">Distribusi kelas (balanced 50:50) &amp; histogram panjang teks</td>
+<td style="text-align: left;">Eksplorasi Data Awal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>02_dnn_training_curve.png</code></td>
+<td style="text-align: left;">Loss &amp; Accuracy DNN selama 20 epoch — kurva konvergensi</td>
+<td style="text-align: left;">Week 10 DNN — Training dynamics</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>03_komparasi_metrik.png</code></td>
+<td style="text-align: left;">Bar chart 5 metrik × 6 model — visualisasi komparatif lengkap</td>
+<td style="text-align: left;">Week 10 &amp; 12 — Model comparison</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>04_confusion_matrices.png</code></td>
+<td style="text-align: left;">Matriks Confusion semua 6 model</td>
+<td style="text-align: left;">Week 10 &amp; 12 — TP/TN/FP/FN analysis</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>05_roc_curves.png</code></td>
+<td style="text-align: left;">Kurva ROC semua 6 model — AUC = 1.00</td>
+<td style="text-align: left;">Week 10 &amp; 12 — Discriminative ability</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>06_f1_ranking.png</code></td>
+<td style="text-align: left;">Ranking model berdasarkan F1-Score</td>
+<td style="text-align: left;">Model selection rationale</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>07_wordcloud.png</code></td>
+<td style="text-align: left;">Word Cloud kata dominan kelas HOAKS vs FAKTA — setelah stemming PySastrawi</td>
+<td style="text-align: left;">Week 10 — NLP Preprocessing</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>08_top_features.png</code></td>
+<td style="text-align: left;">Top 20 fitur TF-IDF per kelas (kata paling diskriminatif)</td>
+<td style="text-align: left;">Week 10 — Feature importance</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>09_pr_curves.png</code></td>
+<td style="text-align: left;">Precision-Recall Curves 6 model dengan Average Precision (AP)</td>
+<td style="text-align: left;">Week 10 &amp; 12 — PR trade-off</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>10_cnn_training_curve.png</code></td>
+<td style="text-align: left;"><strong>[NEW]</strong> Kurva Loss &amp; Akurasi CNN per epoch (Week 12)</td>
+<td style="text-align: left;">Week 12 — ConvNet convergence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>11_cnn_filters_feature_maps.png</code></td>
+<td style="text-align: left;"><strong>[NEW]</strong> Visualisasi Feature Maps &amp; Filter Konvolusi Layer 1 &amp; 2</td>
+<td style="text-align: left;">Week 12 — Filter activation dynamics</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Catatan <code>10_cnn_training_curve.png</code> &amp; <code>11_cnn_filters_feature_maps.png</code>:</strong> Membuktikan konvergensi ConvNet berjalan sangat stabil berkat <em>shared weights</em> dan <em>batch normalization</em>. Feature maps menyoroti aktivasi filter lokal pada frasa kunci hoaks.</p>
+</blockquote>
+<h2 id="44-analisis-diskusi-hasil">4.4 Analisis &amp; Diskusi Hasil</h2>
+<h3 id="441-interpretasi-skor-sempurna-100-pada-semua-metrik">4.4.1 Interpretasi Skor Sempurna (1.00 pada Semua Metrik)</h3>
+<p>Seluruh model mencapai skor 1.00 (100%) pada semua metrik evaluasi. Fenomena ini perlu diinterpretasikan secara cermat dalam konteks akademik:</p>
+<p><strong>Faktor Penyebab:</strong>
+1. <strong>Separabilitas Leksikal Tinggi:</strong> Dataset sintetis dihasilkan dengan pola kata yang sangat konsisten dan deterministik per kelas — teks HOAKS secara sistematis mengandung kata-kata urgensi, konspirasi, dan emosi negatif, sedangkan teks FAKTA mengandung kata-kata netral dan sumber terpercaya. Ini menciptakan batas keputusan yang sangat jelas dalam ruang TF-IDF.
+2. <strong>Distribusi Balanced:</strong> Dataset 50:50 menghilangkan bias kelas yang sering menjadi penyebab skor inflasi.
+3. <strong>Ketiadaan Contoh Adversarial:</strong> Dataset tidak mengandung "hard cases" seperti hoaks yang menggunakan terminologi saintifik atau fakta yang menggunakan bahasa emosional.</p>
+<p><strong>Implikasi Akademik:</strong>
+- Skor 1.00 pada data sintetis <strong>tidak berarti</strong> sistem akan berkinerja sama pada data dunia nyata.
+- Penelitian hoaks nyata (seperti Mafindo Dataset, TurnBackHoax Archive) umumnya menghasilkan F1-Score 85–94% untuk model serupa.
+- Eksperimen ini berfungsi sebagai <strong><em>proof of concept</em></strong> — membuktikan bahwa pipeline ML yang dibangun <strong>berfungsi dengan benar</strong> dan dapat diandalkan untuk dilanjutkan ke fase pelatihan dengan data nyata.</p>
+<h3 id="442-perbandingan-kompleksitas-dan-trade-off-model">4.4.2 Perbandingan Kompleksitas dan Trade-off Model</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;">Waktu Training</th>
+<th style="text-align: center;">Interpretabilitas</th>
+<th style="text-align: left;">Rekomendasi Use-Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Naïve Bayes</td>
+<td style="text-align: center;">⚡ Sangat cepat</td>
+<td style="text-align: center;">✅ Tinggi (probabilistik transparan)</td>
+<td style="text-align: left;">Baseline, real-time, edge device</td>
+</tr>
+<tr>
+<td style="text-align: left;">Logistic Regression</td>
+<td style="text-align: center;">⚡ Cepat</td>
+<td style="text-align: center;">✅ Tinggi (koefisien dapat diinspeksi)</td>
+<td style="text-align: left;">Produksi dengan kebutuhan explainability</td>
+</tr>
+<tr>
+<td style="text-align: left;">SVM Linear</td>
+<td style="text-align: center;">⚡ Cepat</td>
+<td style="text-align: center;">🔶 Sedang (support vectors)</td>
+<td style="text-align: left;">Akurasi tinggi, dataset medium</td>
+</tr>
+<tr>
+<td style="text-align: left;">Random Forest</td>
+<td style="text-align: center;">🔶 Sedang</td>
+<td style="text-align: center;">🔶 Sedang (feature importance)</td>
+<td style="text-align: left;">Robustness, resistensi noise</td>
+</tr>
+<tr>
+<td style="text-align: left;">DNN (MLP)</td>
+<td style="text-align: center;">🐌 Lambat</td>
+<td style="text-align: center;">❌ Black-box</td>
+<td style="text-align: left;">Dataset besar, pola non-linear global</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CNN (ConvNet)</strong></td>
+<td style="text-align: center;">🐌 Lambat</td>
+<td style="text-align: center;">🔶 Sedang (feature maps dapat divisualisasikan)</td>
+<td style="text-align: left;"><strong>Deteksi n-gram lokal, teks/citra manipulasi (Week 12)</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="443-arsitektur-dnn-analisis-kurva-training">4.4.3 Arsitektur DNN: Analisis Kurva Training</h3>
+<p>Dari <code>02_dnn_training_curve.png</code>, kurva training DNN menunjukkan:
+- <strong>Loss menurun monoton</strong> dari epoch 1 hingga 20, mengindikasikan proses optimasi yang stabil
+- <strong>Accuracy meningkat cepat</strong> pada 5 epoch pertama, kemudian plateau — menandakan konvergensi
+- Tidak terlihat gap signifikan antara training loss dan validation loss — tanda bahwa Dropout dan Batch Normalization berhasil mencegah overfitting pada dataset ini</p>
+<h3 id="444-analisis-karakteristik-model-cnn-week-12-keunggulan-shared-weights-feature-maps">4.4.4 Analisis Karakteristik Model CNN (Week 12): Keunggulan Shared Weights &amp; Feature Maps</h3>
+<p>Eksperimen Model 6 (Convolutional Neural Network) yang diadopsi dari materi Week 12 menunjukkan karakteristik unik dibanding MLP/DNN biasa:
+1. <strong>Representasi Fitur Lokal (Slide 5–8):</strong> Berbeda dari MLP yang memproses seluruh vektor TF-IDF secara global, filter Conv1D (kernel $K=5$ dan $K=3$) mengekstrak korelasi berpasangan antar kata/frasa yang saling berdekatan.
+2. <strong>Efisiensi Parameter dengan Shared Weights (Slide 20):</strong> Parameter konvolusi jauh lebih ringkas dibanding layer fully-connected berdimensi sama, mencegah <em>exploding parameters</em>.
+3. <strong>Spatial Invariance via Max-Pooling (Slide 49–52):</strong> Max Pooling $2 \times 2$ terbukti menyaring aktivasi n-gram yang paling menonjol tanpa terpengaruh oleh posisi kemunculan kata dalam kalimat.
+4. <strong>Visualisasi Feature Maps (Slide 26–28):</strong> Seperti yang ditampilkan pada berkas <code>11_cnn_filters_feature_maps.png</code>, filter Layer 1 fokus pada deteksi frekuensi kata spesifik, sedangkan Layer 2 menangkap kombinasi pola frasa hoaks tingkat tinggi.</p>
+<h3 id="445-rekomendasi-untuk-pengembangan-lanjutan">4.4.5 Rekomendasi untuk Pengembangan Lanjutan</h3>
+<p>Untuk meningkatkan relevansi dan akurasi sistem pada kondisi nyata:</p>
+<ol>
+<li><strong>Gunakan Dataset Anotasi Nyata:</strong> Integrasikan dengan Mafindo Dataset (tersedia publik), TurnBackHoax API, atau IndoNLU benchmark.</li>
+<li><strong>Transfer Learning:</strong> Fine-tune model pre-trained seperti IndoBERT atau mBERT pada task deteksi hoaks Indonesia — potensi F1-Score 92–96%.</li>
+<li><strong>Multi-label Classification:</strong> Perluas dari binary (HOAKS/FAKTA) ke multi-class dengan gradasi keyakinan.</li>
+<li><strong>Active Learning Loop:</strong> Integrasikan voting komunitas sebagai sinyal untuk <em>continual learning</em>.</li>
+</ol>
+<hr />
+<p><a id="bab-5"></a></p>
+<h1 id="bab-5-kesimpulan-saran">BAB 5 — KESIMPULAN &amp; SARAN</h1>
+<h2 id="51-kesimpulan">5.1 Kesimpulan</h2>
+<p>Berdasarkan hasil perancangan, implementasi, dan evaluasi sistem JagaFakta AI, dapat ditarik kesimpulan sebagai berikut:</p>
+<p><strong>1. Integrasi Multi-Teknik AI Berhasil Diimplementasikan</strong></p>
+<p>Proyek ini berhasil menyinergikan <strong>9 konsep dari modul perkuliahan AI</strong> menjadi satu ekosistem sistem cerdas yang berfungsi penuh:
+- Expert System dengan Forward Chaining (Week 6) → Modul Hoax DNA
+- Algoritma A* &amp; Dijkstra (Week 4) → Visualisasi &amp; Penelusuran Jaringan Hoaks
+- Decision Support System SAW (Week 7) → Kalkulasi Confidence Score transparan
+- Teorema Bayes (Week 9) → Model Naïve Bayes dalam eksperimen ML
+- Pipeline ML + DNN (Week 10) → Eksperimen klasifikasi leksikal
+- <strong>Convolutional Neural Network (Week 12 CNN)</strong> → Modul analisis ConvNet 2D (citra) &amp; Conv1D (teks)
+- Arsitektur Keamanan DMZ (Modul 09 &amp; 11) → Perlindungan sistem berlapis</p>
+<p><strong>2. Pipeline ML yang Dibangun Valid dan Reproducible</strong></p>
+<p>Eksperimen komparatif 6 model klasifikasi (Naïve Bayes, Logistic Regression, SVM, Random Forest, DNN, dan <strong>CNN</strong>) menghasilkan skor 1.00 pada semua metrik untuk dataset sintetis. Meski skor sempurna ini mencerminkan karakteristik dataset prosedural (bukan data nyata), ia membuktikan bahwa:
+- Pipeline preprocessing NLP (case folding → tokenisasi → stopword removal → <strong>stemming PySastrawi</strong> → TF-IDF) berjalan dengan benar
+- Implementasi keenam model dengan scikit-learn dan PyTorch sesuai spesifikasi teori dari slide kuliah
+- <strong>Arsitektur ConvNet (Week 12)</strong> dengan filter konvolusi, Max Pooling $2 \times 2$, dan feature maps berhasil dilatih dan divisualisasikan dengan tepat
+- <strong>5-Fold Cross-Validation</strong> konsisten (F1 = 1.00 ± 0.00 untuk seluruh model klasik) — mengonfirmasi tidak ada varians antar fold
+- Visualisasi (Confusion Matrix, ROC Curves, Training Curves, Word Cloud, Top TF-IDF Features, Precision-Recall Curves, <strong>CNN Training Curve, dan CNN Feature Maps</strong>) dihasilkan lengkap (11 berkas visualisasi)</p>
+<p><strong>3. Aplikasi Web Berfungsi Penuh dengan Transparansi Akademik</strong></p>
+<p>JagaFakta AI sebagai aplikasi web telah berhasil dibangun dengan:
+- Antarmuka analisis multi-modal (teks, gambar, video)
+- Transparansi metodologi AI yang eksplisit di setiap fitur (badge Forward Chaining, tombol SAW breakdown, anotasi A* pada graf)
+- Arsitektur keamanan berlapis yang lolos 6 uji anti-injeksi (100% PASS)</p>
+<p><strong>4. Tantangan dan Keterbatasan Utama</strong></p>
+<ul>
+<li>Performa model 1.00 pada data sintetis tidak dapat digeneralisasi ke data hoaks nyata</li>
+<li>Sistem masih bergantung pada API eksternal (Gemini), sehingga latensi dapat bervariasi</li>
+<li>Dataset hoaks berbahasa Indonesia yang berkualitas dan berlabel masih terbatas secara publik</li>
+</ul>
+<h2 id="52-saran">5.2 Saran</h2>
+<p><strong>Jangka Pendek (0–3 Bulan):</strong>
+1. <strong>Kolaborasi dengan Mafindo/TurnBackHoax</strong> untuk mendapatkan dataset anotasi nyata guna melatih ulang model dengan kondisi yang lebih realistis.
+2. <strong>A/B Testing Metode DSS:</strong> Bandingkan SAW dengan TOPSIS atau AHP untuk melihat apakah metode yang berbeda menghasilkan Confidence Score yang lebih akurat.
+3. <strong>User Testing:</strong> Lakukan uji pengguna dengan masyarakat umum untuk mengukur usability dan kepercayaan terhadap sistem.</p>
+<p><strong>Jangka Menengah (3–12 Bulan):</strong>
+4. <strong>Integrasi IndoBERT:</strong> Fine-tune model transformer pre-trained berbahasa Indonesia untuk meningkatkan kemampuan NLU (Natural Language Understanding) melampaui TF-IDF.
+5. <strong>Fitur Audio:</strong> Tambahkan analisis audio (pidato/rekaman) menggunakan speech-to-text + pipeline yang sudah ada.
+6. <strong>Dashboard Administrasi:</strong> Buat panel monitoring real-time untuk tim editorial/jurnalis.</p>
+<p><strong>Jangka Panjang (&gt; 12 Bulan):</strong>
+7. <strong>Federated Learning:</strong> Implementasikan pembelajaran terdistribusi yang melindungi privasi data pengguna sambil terus meningkatkan model.
+8. <strong>Kemitraan Institusional:</strong> Integrasikan dengan platform resmi Kominfo atau Dewan Pers untuk sertifikasi konten.</p>
+<hr />
+<p><a id="daftar-pustaka"></a></p>
+<h1 id="daftar-pustaka">DAFTAR PUSTAKA</h1>
+<ol>
+<li>Russell, S. J., &amp; Norvig, P. (2020). <em>Artificial Intelligence: A Modern Approach</em> (4th ed.). Pearson.</li>
+<li>Nilsson, N. J. (1998). <em>Artificial Intelligence: A New Synthesis</em>. Morgan Kaufmann.</li>
+<li>Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. <em>Journal of Machine Learning Research</em>, 12, 2825–2830.</li>
+<li>Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. <em>Advances in Neural Information Processing Systems</em> (NeurIPS), 32.</li>
+<li>Joachims, T. (1998). Text Categorization with Support Vector Machines: Learning with Many Relevant Features. <em>Proceedings of ECML-98</em>, 137–142.</li>
+<li>Manning, C. D., Raghavan, P., &amp; Schütze, H. (2008). <em>Introduction to Information Retrieval</em>. Cambridge University Press.</li>
+<li>Hart, P. E., Nilsson, N. J., &amp; Raphael, B. (1968). A Formal Basis for the Heuristic Determination of Minimum Cost Paths. <em>IEEE Transactions on Systems Science and Cybernetics</em>, 4(2), 100–107.</li>
+<li>Dijkstra, E. W. (1959). A Note on Two Problems in Connexion with Graphs. <em>Numerische Mathematik</em>, 1, 269–271.</li>
+<li>Shortliffe, E. H., &amp; Buchanan, B. G. (1975). A Model of Inexact Reasoning in Medicine. <em>Mathematical Biosciences</em>, 23(3–4), 351–379.</li>
+<li>Fishburn, P. C. (1967). Additive Utilities with Incomplete Product Sets: Application to Priorities and Assignments. <em>Operations Research</em>, 15(3), 537–542.</li>
+<li>OWASP Foundation. (2021). <em>OWASP Top Ten 2021</em>. https://owasp.org/www-project-top-ten/</li>
+<li>Sharma, K., et al. (2019). Combating Fake News: A Survey on Identification and Mitigation Techniques. <em>ACM Transactions on Intelligent Systems and Technology</em>, 10(3), 1–42.</li>
+<li>Shu, K., et al. (2017). Fake News Detection on Social Media: A Data Mining Perspective. <em>ACM SIGKDD Explorations Newsletter</em>, 19(1), 22–36.</li>
+<li>Kominfo RI. (2024). <em>Laporan Penanganan Konten Hoaks</em>. https://kominfo.go.id</li>
+<li>Rahadiyan, D. (2024). <em>Slide Kuliah Artificial Intelligence Week 2–10 &amp; Modul 09–11</em>. President University.</li>
+</ol>
+<hr />
+<p><em>Laporan ini dibuat sebagai bagian dari pemenuhan tugas proyek akhir Mata Kuliah Artificial Intelligence.</em><br />
+<em>JagaFakta AI — Sistem Deteksi Hoaks Berbahasa Indonesia</em><br />
+<em>President University · 2025/2026</em></p>
+  </div>
+</body>
+</html>

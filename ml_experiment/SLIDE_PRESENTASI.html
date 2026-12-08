@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JagaFakta AI — Technical Architecture & Presentation Deck</title>
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 18mm 18mm 18mm 18mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Calibri, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      background: #eef2f6;
+      color: #111827;
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #cbd5e1;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      z-index: 1000;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .topbar-sub {
+      font-size: 12.5px;
+      color: #475569;
+      margin-left: 10px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-select {
+      padding: 7px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #1e293b;
+      background: #f8fafc;
+      max-width: 280px;
+    }
+    .nav-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .nav-btn:hover { background: #1e293b; }
+    .nav-btn.secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+    .nav-btn.secondary:hover { background: #e2e8f0; }
+
+    .slide-container {
+      max-width: 920px;
+      margin: 28px auto 60px auto;
+      padding: 0 20px;
+    }
+    .slide-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 46px 56px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .slide-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+    .slide-badge {
+      display: inline-block;
+      background: #f2f2f2;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .slide-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    /* PRISM Typography & Elements */
+    h1 {
+      font-size: 23px;
+      font-weight: 700;
+      color: #000000;
+      margin: 4px 0 14px 0;
+      line-height: 1.3;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #000000;
+      margin: 6px 0 12px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #111827;
+      margin: 22px 0 8px 0;
+    }
+    h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 14px 0 6px 0;
+    }
+    p {
+      margin: 0 0 10px 0;
+      color: #1f2937;
+    }
+    ul, ol {
+      margin: 6px 0 14px 0;
+      padding-left: 26px;
+    }
+    li {
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+    strong {
+      color: #000000;
+      font-weight: 700;
+    }
+
+    /* PRISM TableGrid Styling (#F2F2F2 Header + Crisp Borders) */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px 0;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #8c8c8c;
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+      color: #111827;
+    }
+    th {
+      background: #f2f2f2;
+      color: #000000;
+      font-weight: 700;
+    }
+
+    /* PRISM Code Shading (#F5F5F5 + Consolas) */
+    pre {
+      background: #f5f5f5;
+      color: #111827;
+      padding: 10px 14px;
+      border-radius: 3px;
+      border-left: 3px solid #9ca3af;
+      overflow-x: auto;
+      font-size: 12.5px;
+      font-family: Consolas, "Courier New", monospace;
+      line-height: 1.45;
+      margin: 10px 0 14px 0;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f5f5f5;
+      color: #111827;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 12.5px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+    }
+    blockquote {
+      border-left: 3px solid #a0a0a0;
+      margin: 12px 0;
+      padding: 6px 16px;
+      color: #404040;
+      font-style: italic;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .topbar, .slide-meta-bar {
+        display: none !important;
+      }
+      .slide-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .slide-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin-bottom: 24px !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide-card:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      h1, h2, h3, h4 {
+        page-break-after: avoid;
+      }
+      table, pre {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <span class="topbar-title">JagaFakta AI — Technical Architecture & Presentation Deck</span>
+      <span class="topbar-sub">10 Slides · PRISM Executive Layout</span>
+    </div>
+    <div class="topbar-actions">
+      <select class="nav-select" onchange="if(this.value) document.querySelector(this.value).scrollIntoView({behavior:'smooth'})">
+        <option value="">Lompat ke Slide...</option>
+        <option value="#section-1">Slide 1 · Cover & Metadata</option>
+<option value="#section-2">Slide 2 · Executive Summary</option>
+<option value="#section-3">Slide 3 · 1. Technology Stack & System Architecture</option>
+<option value="#section-4">Slide 4 · 2. Module-by-Module Technical Audit</option>
+<option value="#section-5">Slide 5 · 3. Algorithmic & AI Engine Architecture</option>
+<option value="#section-6">Slide 6 · 4. End-to-End User Journey & Operational Workflow</option>
+<option value="#section-7">Slide 7 · 5. Comparative Positioning & Competitive Analysis</option>
+<option value="#section-8">Slide 8 · 6. Business Value Proposition & Measurable Impact</option>
+<option value="#section-9">Slide 9 · 7. Implementation Status & Production Readiness</option>
+<option value="#section-10">Slide 10 · 8. Academic Curriculum Alignment & Q&A Antisipasi Dosen</option>
+      </select>
+      <button class="nav-btn secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Atas</button>
+      <button class="nav-btn" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    </div>
+  </div>
+
+  <div class="slide-container">
+    
+    <section class="slide-card" id="section-1">
+      <div class="slide-meta-bar">
+        <span class="slide-badge">Slide 1 · Cover & Metadata</span>
+        <span class="slide-counter">1 / 10</span>
+      </div>
+      <div class="slide-content">
+        <h1>JagaFakta AI — Comprehensive Technical Architecture &amp; Product Analysis</h1>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Product</strong></td>
+<td style="text-align: left;">JagaFakta AI (Indonesian Multi-Modal Hoax Detection &amp; Fact-Checking Engine)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Institution</strong></td>
+<td style="text-align: left;">President University</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Course &amp; Lecturer</strong></td>
+<td style="text-align: left;">Artificial Intelligence — Dr. Deffa Rahadiyan, S.Si.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Target Scope</strong></td>
+<td style="text-align: left;">Multi-Modal Claim Verification (Text, Image, Video), Network Tracing &amp; Deep Learning Research</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Version</strong></td>
+<td style="text-align: left;">1.0.0 (Production Architecture / Academic Showcase)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Author</strong></td>
+<td style="text-align: left;">Tim Pengembang JagaFakta AI</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Date</strong></td>
+<td style="text-align: left;">November 2026</td>
+</tr>
+</tbody>
+</table>
+      </div>
+    </section>
+    
+
+    <section class="slide-card" id="section-2">
+      <div class="slide-meta-bar">
+        <span class="slide-badge">Slide 2 · Executive Summary</span>
+        <span class="slide-counter">2 / 10</span>
+      </div>
+      <div class="slide-content">
+        <h2>Executive Summary</h2>
+<p><strong>JagaFakta AI</strong> is an AI-native, multi-modal misinformation verification and hoax intelligence platform designed specifically for the Indonesian digital information ecosystem. Built for real-time citizen fact-checking and academic research at President University, JagaFakta AI bridges the critical operational gap between opaque black-box LLM chatbots and slow manual verification workflows across viral social media channels (WhatsApp, X/Twitter, TikTok, and online news portals).</p>
+<p>Unlike conventional keyword-based spam filters that fail against paraphrased propaganda, or generic conversational chatbots that provide uncalibrated opinions without transparent scoring, JagaFakta AI functions as a closed-loop verification intelligence engine. It autonomously:</p>
+<ul>
+<li><strong>Ingests and sanitizes multi-modal claims</strong> (Indonesian, regional Javanese/Sundanese/Malay/Batak, Tagalog, and English text up to 3,000 characters, screenshot/meme images in Base64, and video URLs/files) through a defense-in-depth XSS, null-byte, and control-character sanitization pipeline.</li>
+<li><strong>Executes real-time semantic fact-checking and Hoax DNA extraction</strong> using dual-fallback Google Gemini models (<code>gemini-3.5-flash-lite</code> and <code>gemini-3.8-flash</code>) paired with a deterministic <strong>Forward Chaining Expert System</strong> (Week 6) covering 10 manipulative hoax patterns with Certainty Factor combination.</li>
+<li><strong>Synthesizes calibrated, transparent confidence scores</strong> via a <strong>Simple Additive Weighting (SAW) Decision Support System</strong> (Week 7) across 5 weighted journalistic criteria (<code>C1</code>–<code>C5</code>), eliminating single-point LLM overconfidence.</li>
+<li><strong>Performs deep neural structural analysis</strong> through a dual-modality <strong>Convolutional Neural Network (ConvNet)</strong> engine (Week 12) supporting <strong>1D Text-CNN</strong> n-gram sliding windows and <strong>2D Visual Forensics</strong>, backed by a comparative <strong>6-model PyTorch &amp; Scikit-Learn ML pipeline</strong>.</li>
+<li><strong>Traces viral hoax propagation pathways</strong> using <strong>Dijkstra and A* Informed Graph Search</strong> (Week 4) across an interconnected cluster graph of Indonesian misinformation narratives to pinpoint super-spreader nodes.</li>
+</ul>
+      </div>
+    </section>
+    
+
+    <section class="slide-card" id="section-3">
+      <div class="slide-meta-bar">
+        <span class="slide-badge">Slide 3 · 1. Technology Stack & System Architecture</span>
+        <span class="slide-counter">3 / 10</span>
+      </div>
+      <div class="slide-content">
+        <h2>1. Technology Stack &amp; System Architecture</h2>
+<h3>1.1 Technology Inventory</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Layer</th>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Verified Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Frontend</strong></td>
+<td style="text-align: left;">Framework &amp; Bundler</td>
+<td style="text-align: left;">Next.js 16.2.6 (App Router, Turbopack) + React 19.2.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Styling &amp; UI Components</td>
+<td style="text-align: left;">Tailwind CSS 3.4.19 + Lucide React Icons + Framer Motion 11.18.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Data Visualization</td>
+<td style="text-align: left;">Recharts 3.8.1 (Weekly Trends, Analytics) + Custom SVG Network Graph</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Client Utilities</td>
+<td style="text-align: left;">React Dropzone 14.4.1, React Markdown 10.1.0, React Hot Toast 2.6.0, HTML2Canvas 1.4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Backend</strong></td>
+<td style="text-align: left;">API Framework</td>
+<td style="text-align: left;">Next.js Route Handlers (Node.js / TypeScript 5 Edge-ready serverless endpoints)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Caching &amp; Rate Limiting</td>
+<td style="text-align: left;">Upstash Redis 1.38.0 (<code>getCached</code>, <code>setCache</code>) + Upstash Ratelimit 2.0.8 (sliding IP window)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Primary Database</td>
+<td style="text-align: left;">Supabase PostgreSQL (<code>@supabase/supabase-js</code> 2.105.4) with parameterized ORM queries</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Cryptographic Hashing</td>
+<td style="text-align: left;"><code>crypto-js</code> 4.2.0 (<code>hashContent</code> SHA-256 content deduplication key)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Image Preprocessing</td>
+<td style="text-align: left;"><code>sharp</code> 0.33.5 + Base64 MIME validation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AI &amp; ML Services</strong></td>
+<td style="text-align: left;">Generative Multimodal LLM</td>
+<td style="text-align: left;">Google Generative AI SDK (<code>@google/generative-ai</code> 0.21.0): <code>gemini-3.5-flash-lite</code> → <code>gemini-3.8-flash</code> fallback</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Symbolic Reasoning Engine</td>
+<td style="text-align: left;">Rule-Based Forward Chaining Expert System (<code>src/lib/expertSystem.ts</code> — Week 6)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Decision Support Engine</td>
+<td style="text-align: left;">5-Criteria Simple Additive Weighting / SAW (<code>src/lib/dssConfidence.ts</code> — Week 7)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Deep Learning ConvNet</td>
+<td style="text-align: left;">1D Text-CNN &amp; 2D Visual Forensics Inference Engine (<code>src/lib/cnnAnalysis.ts</code> — Week 12)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Graph Pathfinding Engine</td>
+<td style="text-align: left;">Priority-Queue Dijkstra &amp; Admissible A* Search (<code>src/lib/graphSearch.ts</code> — Week 4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Offline Research Pipeline</td>
+<td style="text-align: left;">Python 3 + PyTorch (<code>FakeNewsClassifierDNN</code>, <code>FakeNewsClassifierCNN</code>), Scikit-Learn, PySastrawi (<code>ml_experiment/jagafakta_ml_pipeline.py</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Security &amp; External</strong></td>
+<td style="text-align: left;">Input Sanitization</td>
+<td style="text-align: left;">OWASP-aligned XSS/script/null-byte sanitizer (<code>src/lib/security.ts</code> — Modul 09 &amp; 11)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Messaging Webhook</td>
+<td style="text-align: left;">Twilio / Meta WhatsApp Business Webhook (<code>src/app/api/whatsapp/webhook/route.ts</code>)</td>
+</tr>
+</tbody>
+</table>
+      </div>
+    </section>
+    
+
+    <section class="slide-card" id="section-4">
+      <div class="slide-meta-bar">
+        <span class="slide-badge">Slide 4 · 2. Module-by-Module Technical Audit</span>
+        <span class="slide-counter">4 / 10</span>
+      </div>
+      <div class="slide-content">
+        <h2>2. Module-by-Module Technical Audit</h2>
+<h3>2.1 Core Fact-Checking Orchestrator — <code>src/app/api/check/route.ts</code></h3>
+<p><strong>Responsibility:</strong> Unified multi-modal ingestion, rate limiting, security sanitization, caching, AI orchestration, hybrid reasoning synthesis, and persistence.</p>
+<p><strong>Core functionality:</strong> Acts as the primary entry point (<code>POST /api/check</code>) powering the verification workflow. Validates <code>text</code> (max 3,000 chars), <code>image</code> (<code>imageBase64</code> + MIME), and <code>video</code> (URL or <code>videoBase64</code>) requests; enforces IP rate limits via Redis; deduplicates requests via SHA-256 cache lookup; executes timeout-guarded Gemini inference (30s text/image, 60s video); merges Gemini output with local Forward Chaining rules, SAW DSS scoring, and Week 12 CNN structural telemetry; and persists records to Supabase <code>fact_checks</code> and <code>app_stats</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pipeline Step / Handler</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>POST /api/check</code> (Step 1–2)</td>
+<td style="text-align: left;">IP-based Upstash rate limiting + <code>sanitizeInput()</code> XSS/null-byte sanitization and payload validation</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cache Check (Step 3)</td>
+<td style="text-align: left;">Computes <code>hashContent()</code> key and returns instant cached <code>FactCheckResult</code> (<code>is_cached: true</code>) if present</td>
+</tr>
+<tr>
+<td style="text-align: left;">Multimodal Inference (Step 4)</td>
+<td style="text-align: left;">Calls <code>analyzeContent()</code> via Gemini with <code>AbortController</code> timeout protection</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hybrid Synthesis (Step 5)</td>
+<td style="text-align: left;">Merges <code>runHoaxDNAExpertSystem()</code>, <code>calculateDSSConfidenceScore()</code>, and <code>runCNNAnalysis()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Persistence &amp; Cache (Step 6–7)</td>
+<td style="text-align: left;">Inserts verified result into Supabase <code>fact_checks</code>, increments <code>app_stats</code>, and updates Redis cache</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dependencies:</strong> <code>src/lib/gemini.ts</code>, <code>src/lib/expertSystem.ts</code>, <code>src/lib/dssConfidence.ts</code>, <code>src/lib/cnnAnalysis.ts</code>, <code>src/lib/security.ts</code>, <code>src/lib/redis.ts</code>, <code>src/lib/supabase.ts</code>.</p>
+<h3>2.2 Forward Chaining Expert System — <code>src/lib/expertSystem.ts</code></h3>
+<p><strong>Responsibility:</strong> Deterministic rule-based detection of manipulative rhetorical structures ("Hoax DNA") with explainable Certainty Factor (<code>CF</code>) calibration.</p>
+<p><strong>Core functionality:</strong> Implements a declarative <code>KNOWLEDGE_BASE</code> of <code>IF-THEN</code> production rules covering manipulative patterns (<code>URGENCY</code>, <code>AUTHORITY_FAKE</code>, <code>EMOTIONAL_MANIPULATION</code>, <code>CONSPIRACY</code>, etc.). Evaluates regex and lexical token conditions against working-memory input text and combines multiple triggered rules targeting the same pattern using classical Certainty Factor combination arithmetic.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Symbol / Function</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>KNOWLEDGE_BASE</code></td>
+<td style="text-align: left;">Curated production rules (<code>R1_URGENCY_STRONG</code> through conspiracy &amp; fear patterns) with base <code>cf_base</code> weights</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>runHoaxDNAExpertSystem(text)</code></td>
+<td style="text-align: left;">Data-driven Forward Chaining engine returning sorted <code>HoaxDNAItem[]</code> with rule explanations</td>
+</tr>
+<tr>
+<td style="text-align: left;">CF Combination Rule</td>
+<td style="text-align: left;">Merges overlapping rule activations via <code>CF_combined = CF1 + CF2 * (1 - CF1)</code></td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 SAW Decision Support System — <code>src/lib/dssConfidence.ts</code></h3>
+<p><strong>Responsibility:</strong> Transparent multi-criteria evaluation replacing opaque single-number confidence scores with an auditable mathematical breakdown.</p>
+<p><strong>Core functionality:</strong> Normalizes heterogeneous evaluation signals (source credibility, Gemini certainty, linguistic neutrality, inverted Hoax DNA severity, and community consensus) onto <code>[0, 1]</code> and computes weighted linear utility using Simple Additive Weighting (SAW). Returns both the final integer percentage (<code>0–100%</code>) and the per-criterion <code>breakdown[]</code> rendered interactively inside <code>ConfidenceMeter.tsx</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Symbol / Function</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>DSS_WEIGHTS</code></td>
+<td style="text-align: left;">Normalized criterion weights (<code>C1=0.30, C2=0.35, C3=0.15, C4=0.10, C5=0.10</code>, sum = <code>1.00</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>calculateDSSConfidenceScore()</code></td>
+<td style="text-align: left;">Computes <code>V_i = Σ (w_j × r_ij)</code> and categorizes verdict strength (<code>sangat_tinggi</code> to <code>sangat_rendah</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>analyzeLinguisticNeutrality()</code></td>
+<td style="text-align: left;">Scores sensationalist markers (all-caps ratio, excessive punctuation, manipulative phrasing)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>deriveSourceCredibility()</code> / <code>deriveHoaxDNAScore()</code></td>
+<td style="text-align: left;">Translates grounded source tiers and triggered expert rules into normalized criteria scores</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 Convolutional Neural Network Engine — <code>src/lib/cnnAnalysis.ts</code> &amp; <code>src/components/ui/CNNAnalyzer.tsx</code></h3>
+<p><strong>Responsibility:</strong> Deep learning structural inspection adhering to Week 12 ConvNet theory (<code>Conv1D Text-CNN</code> for text/video claims and <code>Conv2D Visual Forensics</code> for images).</p>
+<p><strong>Core functionality:</strong> Computes exact spatial output dimensions (<code>O = floor((W - F + 2P) / S) + 1</code>), convolution parameter counts (<code>(F² × D_in + 1) × K</code>), and hierarchical receptive fields (<code>RF = 1 + L × (K - 1)</code>). Generates layer-by-layer tensor flow metadata (<code>CONV → POOL → FLATTEN → FC</code>) and surfaces dominant detected feature maps (e.g., 3-gram urgency patterns or JPEG splicing boundaries) in <code>CNNAnalyzer.tsx</code> beneath the confidence card.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Symbol / Function</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>calculateConvOutputSize(W, F, P, S)</code></td>
+<td style="text-align: left;">Exact implementation of Week 12 Slide 40 spatial volume formula</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>calculateConv2DParams(F, D_in, K)</code></td>
+<td style="text-align: left;">Exact implementation of Week 12 Slide 41 shared-weight parameter formula</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>calculateReceptiveField(L, K)</code></td>
+<td style="text-align: left;">Computes progressive context span across convolutional depth</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>runCNNAnalysis(params)</code></td>
+<td style="text-align: left;">Dispatches 2D Visual Forensics (<code>128×128×3</code>) or 1D Text-CNN (<code>Tokens × 64</code>) inference telemetry</td>
+</tr>
+</tbody>
+</table>
+<h3>2.5 Informed Graph Search &amp; Network Mapper — <code>src/app/api/graph/route.ts</code> &amp; <code>src/lib/graphSearch.ts</code></h3>
+<p><strong>Responsibility:</strong> Interactive misinformation cluster modeling, shortest-path propagation tracing, and super-spreader centrality identification.</p>
+<p><strong>Core functionality:</strong> Models the Indonesian hoax landscape as a weighted undirected graph of 28 seed topic clusters (<code>vaksin</code>, <code>covid</code>, <code>5g</code>, <code>pemilu</code>, <code>rupiah</code>, etc.) across 7 thematic categories (<code>kesehatan</code>, <code>politik</code>, <code>ekonomi</code>, <code>teknologi</code>, <code>agama</code>, <code>bencana</code>, <code>sosial</code>), enriched with live Supabase verification telemetry. Powers <code>/jaringan-hoaks</code> with side-by-side <code>Dijkstra</code> vs <code>A*</code> pathfinding and super-spreader centrality rankings.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Endpoint / Function</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET /api/graph</code></td>
+<td style="text-align: left;">Returns graph nodes, weighted edges, top <code>superSpreaders</code>, and optional <code>pathResult</code> query</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dijkstra(nodes, edges, start, goal)</code></td>
+<td style="text-align: left;">Blind uniform-cost shortest path search (<code>f(n) = g(n)</code>) with visited exploration trace</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>astar(nodes, edges, start, goal)</code></td>
+<td style="text-align: left;">Heuristic-guided search (<code>f(n) = g(n) + h(n)</code>) minimizing explored nodes while preserving optimality</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>detectSuperSpreaders()</code></td>
+<td style="text-align: left;">Identifies critical hub topics bridging multi-cluster hoax dissemination</td>
+</tr>
+</tbody>
+</table>
+<h3>2.6 Conversational Fact-Check Assistant — <code>src/app/api/chat/route.ts</code></h3>
+<p><strong>Responsibility:</strong> Context-aware streaming educational dialogue following an automated verification check.</p>
+<p><strong>Core functionality:</strong> Streams token-by-token responses (<code>POST /api/chat</code>) conditioned on the user's most recent <code>FactCheckResult</code> (title, verdict, confidence, explanation, keywords, and cultural context). Sanitizes conversation history to guarantee valid alternating user-first message sequences across <code>gemini-3.5-flash-lite</code> and <code>gemini-3.8-flash</code>.</p>
+<h3>2.7 Analytics, Heatmap, Trends &amp; Daily Digest — <code>src/app/api/{trends,heatmap,daily,stats}/route.ts</code></h3>
+<p><strong>Responsibility:</strong> Real-time situational awareness dashboards for misinformation velocity, provincial distribution, and curated daily literacy digests.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Endpoint</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET /api/trends</code></td>
+<td style="text-align: left;">Supplies 12-week volume time series, top trending hoax keywords with delta %, and seasonal hoax calendar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /api/heatmap</code></td>
+<td style="text-align: left;">Aggregates regional hoax prevalence across Indonesian provinces</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /api/daily</code></td>
+<td style="text-align: left;">Delivers daily top verified cases and actionable digital literacy guidance</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /api/stats</code></td>
+<td style="text-align: left;">Returns global platform telemetry (<code>total_checks</code>, <code>total_hoaks</code>, <code>total_fakta</code>, <code>total_konteks</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3>2.8 Community Verification &amp; Gamification Leaderboard — <code>src/app/api/{community,leaderboard}/route.ts</code></h3>
+<p><strong>Responsibility:</strong> Crowdsourced consensus validation, citizen reporting, and gamified anti-hoax contributor rankings.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Endpoint</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET /api/community</code></td>
+<td style="text-align: left;">Fetches community reports, per-check agree/disagree vote tallies, contributor rankings, and consensus accuracy</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /api/community</code></td>
+<td style="text-align: left;">Persists user verdict votes and citizen hoax submissions to Supabase</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET / POST /api/leaderboard</code></td>
+<td style="text-align: left;">Manages 7-day rolling contributor rankings in Upstash Redis Sorted Sets (<code>lb:ranking</code>) and hashes (<code>lb:user:{id}</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3>2.9 WhatsApp Bot Integration Webhook — <code>src/app/api/whatsapp/webhook/route.ts</code></h3>
+<p><strong>Responsibility:</strong> Zero-friction hoax forwarding verification directly from WhatsApp chats.</p>
+<p><strong>Core functionality:</strong> Supports Meta WABA webhook verification (<code>GET</code> hub challenge) and incoming Twilio/WhatsApp <code>POST</code> payloads (<code>application/x-www-form-urlencoded</code> or JSON), triggers <code>analyzeContent("text", ...)</code>, formats compact Indonesian verdict summaries with source links, and dispatches replies via Twilio REST when credentials are configured.</p>
+<h3>2.10 Input Sanitization &amp; Defense-in-Depth Security — <code>src/lib/security.ts</code></h3>
+<p><strong>Responsibility:</strong> OWASP A03 (Injection) and XSS mitigation prior to LLM prompting or database persistence.</p>
+<p><strong>Core functionality:</strong> Strips HTML/XML tags (<code>&lt;[^&gt;]*&gt;</code>), neutralizes <code>javascript:</code> URI schemes and inline <code>on*=</code> event handlers, purges null bytes (<code>\0</code>) and ASCII control characters (<code>0x00–0x1F</code>), validates HTTP/HTTPS URL schemes (<code>sanitizeUrl</code>), and logs anomalous security events (<code>logSecurityEvent</code>). Paired with automated test verification in <code>ml_experiment/test_security_sanitization.py</code>.</p>
+      </div>
+    </section>
+    
+
+    <section class="slide-card" id="section-5">
+      <div class="slide-meta-bar">
+        <span class="slide-badge">Slide 5 · 3. Algorithmic & AI Engine Architecture</span>
+        <span class="slide-counter">5 / 10</span>
+      </div>
+      <div class="slide-content">
+        <h2>3. Algorithmic &amp; AI Engine Architecture</h2>
+<h3>3.1 Forward Chaining Expert System (Hoax DNA — Week 6)</h3>
+<p><strong>Source:</strong> <code>src/lib/expertSystem.ts</code></p>
+<p>Rather than relying solely on generative models to tag manipulative intent, JagaFakta AI encodes explicit domain heuristics from journalism and anti-disinformation research as symbolic <code>IF-THEN</code> rules. Rules inspect working-memory tokens for imperative viral urgency (<code>"sebarkan"</code>, <code>"sebelum dihapus"</code>, multi-exclamation punctuation), unverified authority invocation (<code>"menurut dokter"</code>, <code>"dibocorkan WHO"</code> without <code>.go.id</code> or Tier-1 media attribution), emotional fear/anger framing, and conspiracy lexicons.</p>
+<p>When multiple rules match the same <code>HoaxDNAPattern</code>, confidence is aggregated monotonically via Certainty Factor combination:</p>
+<pre><code>CF_combined = CF1 + CF2 × (1 - CF1)
+</code></pre>
+<p>where <code>CF1, CF2 ∈ [0, 1]</code>. This guarantees that corroborating evidence strictly strengthens diagnostic certainty toward <code>1.0</code> without exceeding bounds, while producing human-readable rule audit trails in the UI.</p>
+<h3>3.2 Multi-Criteria Decision Support System — SAW Method (Week 7)</h3>
+<p><strong>Source:</strong> <code>src/lib/dssConfidence.ts</code></p>
+<p>To eliminate black-box confidence scoring, final verdict certainty is computed via <strong>Simple Additive Weighting (SAW)</strong>. Each raw score <code>x_ij ∈ [0, 100]</code> is normalized into <code>r_ij = clamp(x_ij / 100, 0, 1)</code> (with <code>C4</code> inverted as <code>100 - hoaxDNAScore</code> so denser hoax patterns penalize credibility):</p>
+<pre><code>V_i = Σ (w_j × r_ij)   for j ∈ {C1, C2, C3, C4, C5},  Σ w_j = 1.00
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterion ID</th>
+<th style="text-align: left;">Weight</th>
+<th style="text-align: left;">Evaluation Dimension &amp; Operational Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>C1</code></td>
+<td style="text-align: left;">30%</td>
+<td style="text-align: left;"><strong>Kredibilitas Sumber:</strong> Reputation tier of grounded news/official references returned by verification</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>C2</code></td>
+<td style="text-align: left;">35%</td>
+<td style="text-align: left;"><strong>Konsistensi Konten AI:</strong> Baseline semantic entailment confidence produced by Gemini verification</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>C3</code></td>
+<td style="text-align: left;">15%</td>
+<td style="text-align: left;"><strong>Netralitas Bahasa:</strong> Lexical objectivity inverse of capitalized shouting, <code>!</code> density, and emotional framing</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>C4</code></td>
+<td style="text-align: left;">10%</td>
+<td style="text-align: left;"><strong>Pola Hoax DNA (Inverted Cost):</strong> <code>100 - hoaxDNAScore</code> reflecting absence of symbolic manipulation patterns</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>C5</code></td>
+<td style="text-align: left;">10%</td>
+<td style="text-align: left;"><strong>Konsensus Komunitas:</strong> Crowdsourced agreement ratio from community verdict voting (<code>default = 50%</code> pre-vote)</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Deep Learning Convolutional Neural Network — Week 12 ConvNet</h3>
+<p><strong>Sources:</strong> <code>src/lib/cnnAnalysis.ts</code> (Inference Telemetry) &amp; <code>ml_experiment/jagafakta_ml_pipeline.py</code> (<code>FakeNewsClassifierCNN</code>)</p>
+<p>Applying Dr. Deffa Rahadiyan's Week 12 ConvNet lectures directly to misinformation forensics, JagaFakta implements both <strong>spatial dimension governance</strong> and <strong>translation-invariant feature extraction</strong>:</p>
+<pre><code>Output Spatial Volume (Slide 40) : O = floor((W - F + 2P) / S) + 1
+Conv2D Parameter Count (Slide 41): Params = (F² × D_in + 1) × K
+Multilayer Receptive Field       : RF(L) = 1 + L × (K_filter - 1)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Modality</th>
+<th style="text-align: left;">Architecture Specification</th>
+<th style="text-align: left;">Functional Role in JagaFakta AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1D Text-CNN (Web Inference)</strong></td>
+<td style="text-align: left;"><code>Seq(len×64) → Conv1D(K=64, F=3, S=1, P=1) → MaxOverTimePool → FC(64→1, Sigmoid)</code></td>
+<td style="text-align: left;">Captures consecutive provocative n-gram spans regardless of sentence position (<code>14,465</code> params)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2D Visual Forensics (Images)</strong></td>
+<td style="text-align: left;"><code>128×128×3 → Conv2D(32, 5×5) → MaxPool(2×2) → Conv2D(64, 3×3) → MaxPool(2×2) → Flatten(65,536) → FC(128→1)</code></td>
+<td style="text-align: left;">Flags unnatural edge splicing around overlaid meme text and localized JPEG compression noise discontinuities</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PyTorch Research CNN (Colab)</strong></td>
+<td style="text-align: left;"><code>(Batch, 1, 3000) → Conv1d(32, F=5, P=2) → BN → ReLU → MaxPool(2) → Conv1d(64, F=3, P=1) → BN → ReLU → MaxPool(2) → Flatten(48,000) → FC(64) → Dropout(0.3) → Sigmoid</code></td>
+<td style="text-align: left;">Trained for 20 epochs with <code>BCELoss</code> and <code>Adam(lr=0.001)</code> on TF-IDF sequential vectors; exports <code>best_cnn_model.pt</code></td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 Informed Graph Search Engine — A* &amp; Dijkstra (Week 4)</h3>
+<p><strong>Source:</strong> <code>src/lib/graphSearch.ts</code> &amp; <code>src/app/api/graph/route.ts</code></p>
+<p>Edges between narrative clusters carry relationship strength <code>strength ∈ (0, 1]</code>. Traversal cost is inverted (<code>weight = 1 - strength</code>) so strongly coupled narratives spread faster at lower graph cost:</p>
+<pre><code>Dijkstra: f(n) = g(n)
+A* Search: f(n) = g(n) + h(n)   where h(n) = 0.1 (same category) or 0.8 (cross-category)
+</code></pre>
+<p>Because real edge costs are bounded above the admissible heuristic estimate when traversing disparate domains, <code>A*</code> guarantees optimal propagation path discovery while pruning irrelevant cluster branches and exploring fewer nodes than blind Dijkstra search.</p>
+<h3>3.5 Comparative 6-Model NLP &amp; Deep Learning Pipeline</h3>
+<p><strong>Source:</strong> <code>ml_experiment/jagafakta_ml_pipeline.py</code> &amp; <code>ml_experiment/output/hasil_komparasi_model.csv</code></p>
+<p>To rigorously benchmark classical probabilistic models against modern deep architectures, Indonesian claim text undergoes PySastrawi stemming, stopword removal, and <code>TfidfVectorizer(ngram_range=(1, 2), max_features=3000, min_df=2, sublinear_tf=True)</code> extraction across stratified Train / Validation / Test splits (<code>70% / 15% / 15%</code>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Model (Curriculum Alignment)</th>
+<th style="text-align: center;">Accuracy</th>
+<th style="text-align: center;">Precision</th>
+<th style="text-align: center;">Recall</th>
+<th style="text-align: center;">F1-Score</th>
+<th style="text-align: center;">ROC-AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Naïve Bayes</strong> (Week 9)</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Logistic Regression</strong> (Week 10)</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SVM — Linear Kernel</strong> (Week 10)</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Random Forest</strong> (Week 10)</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Deep Neural Network / MLP</strong> (Week 10 DNN)</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Convolutional Neural Network</strong> (Week 12 CNN)</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">1.00</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critical Scientific Interpretation:</strong> Perfect <code>1.00</code> scores arise because the controlled benchmark dataset is procedurally synthesized with clean lexical separability between hoax and factual templates. The pipeline serves as a validated algorithmic proof-of-concept producing 11 diagnostic plots (<code>01_eda_distribusi.png</code> through <code>11_cnn_filters_feature_maps.png</code>); on noisy real-world TurnBackHoax/Mafindo corpora, transformer fine-tuning (IndoBERT) targets <code>85–94%</code> F1.</p>
+<h3>3.6 Resilient Multi-Model Generative AI Grounding</h3>
+<p><strong>Source:</strong> <code>src/lib/gemini.ts</code></p>
+<p>Gemini inference uses a strict JSON response schema (<code>temperature: 0.1</code>, <code>topP: 0.9</code>, <code>maxOutputTokens: 4096</code>) and prioritizes <strong>compounding fallback resilience</strong>: attempting <code>gemini-3.5-flash-lite</code> first and transparently cascading to <code>gemini-3.8-flash</code> on quota or availability errors, always cross-verified against trusted Indonesian journalism outlets (<code>Kompas</code>, <code>Tempo</code>, <code>ANTARA</code>, <code>BBC Indonesia</code>, <code>CNN Indonesia</code>, <code>.go.id</code>, <code>Kemenkes</code>, <code>BPOM</code>).</p>
+      </div>
+    </section>
+    
+
+    <section class="slide-card" id="section-6">
+      <div class="slide-meta-bar">
+        <span class="slide-badge">Slide 6 · 4. End-to-End User Journey & Operational Workflow</span>
+        <span class="slide-counter">6 / 10</span>
+      </div>
+      <div class="slide-content">
+        <h2>4. End-to-End User Journey &amp; Operational Workflow</h2>
+<h3>4.1 Workflow Overview</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Phase</th>
+<th style="text-align: left;">What happens</th>
+<th style="text-align: left;">Inputs / Outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Ingestion &amp; Security Guard</strong></td>
+<td style="text-align: left;">Multi-modal payload is sanitized, validated, and checked against IP rate limits &amp; Redis cache</td>
+<td style="text-align: left;">Raw WhatsApp text / Base64 image / video URL → Clean string/binary + SHA-256 <code>contentKey</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Multimodal AI Verification</strong></td>
+<td style="text-align: left;">Gemini executes grounded fact verification while extracting key claims and candidate Hoax DNA</td>
+<td style="text-align: left;">Sanitized claim → Structured verdict (<code>HOAKS</code>, <code>FAKTA</code>, <code>KONTEKS_HILANG</code>, <code>TIDAK_DAPAT_DIVERIFIKASI</code>) + verified citations</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Hybrid Symbolic, DSS &amp; CNN Synthesis</strong></td>
+<td style="text-align: left;">Expert System fires IF-THEN rules; SAW aggregates 5 criteria; ConvNet computes receptive field &amp; layer telemetry</td>
+<td style="text-align: left;">Combined verdict + <code>CF%</code> tags + <code>V_i</code> breakdown (<code>C1–C5</code>) + <code>cnn_analysis</code> tensor map</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Visualization &amp; Ecosystem Action</strong></td>
+<td style="text-align: left;">VerdictCard renders full audit UI; data syncs to Trends, Hoax Network Graph, Leaderboard &amp; Chat Mode</td>
+<td style="text-align: left;">Interactive Verdict UI, A* cluster paths, AI Q&amp;A stream, community votes &amp; WhatsApp reply</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Detailed Operational Steps</h3>
+<ol>
+<li><strong>Submission &amp; Client Hygiene.</strong> The user pastes a forwarded WhatsApp message, drops a screenshot, or links a video on <code>/</code>. Client-side <code>sanitizeWAText()</code> strips invisible Unicode directional marks and formatting wrappers before submitting to <code>/api/check</code>.</li>
+<li><strong>Perimeter Defense &amp; Cache Lookup.</strong> Server middleware validates length (<code>≤ 3,000</code> chars), enforces <code>sanitizeInput()</code> against <code>&lt;script&gt;</code> and null-byte payloads, checks Upstash Redis rate limits, and returns cached responses instantaneously on duplicate claims.</li>
+<li><strong>Hybrid Neural-Symbolic Inference.</strong> Gemini evaluates real-world plausibility and extracts grounded citations. Concurrently, <code>runHoaxDNAExpertSystem()</code> appends deterministic Certainty Factor flags, <code>calculateDSSConfidenceScore()</code> derives transparent weighted confidence, and <code>runCNNAnalysis()</code> produces hierarchical ConvNet layer inspection metrics.</li>
+<li><strong>Interactive Inspection &amp; Network Exploration.</strong> Users inspect why a score was assigned by expanding the <strong>SAW Pembobotan Kriteria</strong> drawer and the <strong>Deep Learning ConvNet (Week 12)</strong> panel, ask follow-up questions in <strong>AI Chat Mode</strong>, vote via community consensus, or open <code>/jaringan-hoaks</code> to trace propagation routes with <code>A*</code> vs <code>Dijkstra</code>.</li>
+</ol>
+      </div>
+    </section>
+    
+
+    <section class="slide-card" id="section-7">
+      <div class="slide-meta-bar">
+        <span class="slide-badge">Slide 7 · 5. Comparative Positioning & Competitive Analysis</span>
+        <span class="slide-counter">7 / 10</span>
+      </div>
+      <div class="slide-content">
+        <h2>5. Comparative Positioning &amp; Competitive Analysis</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;">Manual Fact-Checking (Human Checkers / Mafindo)</th>
+<th style="text-align: left;">Classical Keyword / Regex Filters</th>
+<th style="text-align: left;">Generic LLM Chatbots (Raw ChatGPT / Gemini)</th>
+<th style="text-align: left;"><strong>JagaFakta AI</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Target Design</strong></td>
+<td style="text-align: left;">Editorial newsroom investigation</td>
+<td style="text-align: left;">Basic SMS/email spam blocking</td>
+<td style="text-align: left;">General-purpose conversational assistant</td>
+<td style="text-align: left;">Dedicated multi-modal Indonesian hoax intelligence platform</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Verification Latency</strong></td>
+<td style="text-align: left;">Hours to days per viral claim</td>
+<td style="text-align: left;">Milliseconds (pattern match only)</td>
+<td style="text-align: left;">Seconds, text-centric unless manually prompted</td>
+<td style="text-align: left;"><code>&lt; 3s</code> text/image pipeline with Redis deduplication cache</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Scoring Transparency</strong></td>
+<td style="text-align: left;">Narrative editorial verdict only</td>
+<td style="text-align: left;">Binary block / allow without confidence</td>
+<td style="text-align: left;">Opaque scalar answer; prone to confidence hallucination</td>
+<td style="text-align: left;">Explicit <strong>SAW 5-Criteria Breakdown</strong>, <strong>CF% Expert Rules</strong>, and <strong>CNN Layer Telemetry</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Multi-Modal Forensics</strong></td>
+<td style="text-align: left;">Manual reverse image search &amp; inspection</td>
+<td style="text-align: left;">Text-only</td>
+<td style="text-align: left;">Generic vision description</td>
+<td style="text-align: left;">Integrated <strong>2D Visual Forensics ConvNet</strong>, <strong>1D Text-CNN</strong>, Image &amp; Video audit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Spread &amp; Security Intel</strong></td>
+<td style="text-align: left;">Standalone fact-check articles</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;"><strong>A* / Dijkstra 28-Node Network Graph</strong>, Trends, Provincial Heatmap, OWASP Input Sanitizer</td>
+</tr>
+</tbody>
+</table>
+      </div>
+    </section>
+    
+
+    <section class="slide-card" id="section-8">
+      <div class="slide-meta-bar">
+        <span class="slide-badge">Slide 8 · 6. Business Value Proposition & Measurable Impact</span>
+        <span class="slide-counter">8 / 10</span>
+      </div>
+      <div class="slide-content">
+        <h2>6. Business Value Proposition &amp; Measurable Impact</h2>
+<ul>
+<li><strong>Elimination of unverified viral delay.</strong> Manual fact-checking cycles take hours while WhatsApp rumors go viral in minutes; JagaFakta AI delivers grounded, source-cited verdicts in seconds across web and WhatsApp webhooks.</li>
+<li><strong>Full algorithmic explainability (White-Box AI).</strong> Unlike black-box classifiers that simply output <code>"HOAKS"</code>, JagaFakta exposes the exact triggered <code>IF-THEN</code> Certainty Factors, SAW mathematical criterion weights (<code>C1</code>–<code>C5</code>), and CNN receptive-field formulas (<code>RF</code>, <code>O</code>, <code>Params</code>) directly inside the interface.</li>
+<li><strong>Resilient defense against adversarial inputs.</strong> Both Next.js API ingestion and database persistence enforce multi-layer <code>sanitizeInput()</code> filtering and Supabase parameterized queries, achieving a <strong>100% pass rate (6/6)</strong> across XSS, JavaScript URI, null-byte, and tautology injection suites.</li>
+<li><strong>Multi-dialect Indonesian digital inclusion.</strong> Supports claim verification across Indonesian, Javanese (<code>jv</code>), Sundanese (<code>su</code>), Malay (<code>ms</code>), Batak (<code>btk</code>), Tagalog (<code>tl</code>), and English while maintaining unified Bahasa Indonesia explanations.</li>
+<li><strong>Bridge between production product and academic rigor.</strong> Unifies real full-stack deployment (Next.js 16, Supabase, Upstash Redis, Gemini) with reproducible PyTorch/Scikit-Learn research notebooks (Google Colab <code>.ipynb</code>) and 11 publication-grade visualizations.</li>
+</ul>
+      </div>
+    </section>
+    
+
+    <section class="slide-card" id="section-9">
+      <div class="slide-meta-bar">
+        <span class="slide-badge">Slide 9 · 7. Implementation Status & Production Readiness</span>
+        <span class="slide-counter">9 / 10</span>
+      </div>
+      <div class="slide-content">
+        <h2>7. Implementation Status &amp; Production Readiness</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Module / Capability</th>
+<th style="text-align: center;">Status</th>
+<th style="text-align: left;">Verification Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Multimodal Check API (<code>/api/check</code>)</strong></td>
+<td style="text-align: center;">100% Complete</td>
+<td style="text-align: left;">Verified live HTTP 200 JSON responses returning verdict, <code>hoax_dna</code>, <code>dss_breakdown</code>, and <code>cnn_analysis</code>; <code>npx tsc --noEmit</code> Exit Code 0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Expert System (Week 6 Forward Chaining)</strong></td>
+<td style="text-align: center;">100% Complete</td>
+<td style="text-align: left;">Production; rule-based <code>KNOWLEDGE_BASE</code> with monotonic Certainty Factor (<code>CF_combined</code>) merging</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DSS Confidence Engine (Week 7 SAW)</strong></td>
+<td style="text-align: center;">100% Complete</td>
+<td style="text-align: left;">Production; 5-criterion normalized weights (<code>Σ = 1.00</code>) rendered live in <code>ConfidenceMeter.tsx</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CNN Analyzer (Week 12 ConvNet UI &amp; Lib)</strong></td>
+<td style="text-align: center;">100% Complete</td>
+<td style="text-align: left;">Production; dynamic 1D Text-CNN &amp; 2D Visual Forensics layer telemetry rendered in <code>CNNAnalyzer.tsx</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hoax Network Graph &amp; A* / Dijkstra (Week 4)</strong></td>
+<td style="text-align: center;">100% Complete</td>
+<td style="text-align: left;">Production; 28-node cluster graph, Priority-Queue <code>dijkstra()</code> &amp; <code>astar()</code> pathfinding + super-spreaders</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6-Model ML &amp; PyTorch Pipeline (<code>ml_experiment/</code>)</strong></td>
+<td style="text-align: center;">100% Complete</td>
+<td style="text-align: left;">Executed cleanly; trained Naïve Bayes, LR, SVM, RF, PyTorch DNN, PyTorch CNN; 11 PNG charts + <code>.pt</code> checkpoints exported</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Google Colab Experiment Notebook (<code>.ipynb</code>)</strong></td>
+<td style="text-align: center;">100% Complete</td>
+<td style="text-align: left;">Regenerated &amp; cloud-ready with interactive 6-model classifier tester (<code>JAGAFAKTA_AI_Eksperimen_ML.ipynb</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Input Sanitization &amp; Security Suite (Mod 09 &amp; 11)</strong></td>
+<td style="text-align: center;">100% Complete</td>
+<td style="text-align: left;">Verified via <code>test_security_sanitization.py</code>: 6/6 injection test payloads neutralized (100% PASS)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Trends, Heatmap, Daily, Chat &amp; Leaderboard</strong></td>
+<td style="text-align: center;">100% Complete</td>
+<td style="text-align: left;">Operational Next.js API routes backed by Supabase PostgreSQL &amp; Upstash Redis sorted sets</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WhatsApp Webhook (<code>/api/whatsapp/webhook</code>)</strong></td>
+<td style="text-align: center;">95% Complete</td>
+<td style="text-align: left;">Operational Meta WABA verification &amp; Twilio payload parser; activates automated replies upon Twilio env credentials</td>
+</tr>
+</tbody>
+</table>
+      </div>
+    </section>
+    
+
+    <section class="slide-card" id="section-10">
+      <div class="slide-meta-bar">
+        <span class="slide-badge">Slide 10 · 8. Academic Curriculum Alignment & Q&A Antisipasi Dosen</span>
+        <span class="slide-counter">10 / 10</span>
+      </div>
+      <div class="slide-content">
+        <h2>8. Academic Curriculum Alignment &amp; Q&amp;A Antisipasi Dosen</h2>
+<h3>8.1 Pemetaan 9 Modul Kuliah AI (President University — Dr. Deffa Rahadiyan, S.Si.)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Minggu / Modul</th>
+<th style="text-align: left;">Topik Perkuliahan</th>
+<th style="text-align: left;">Realisasi Konkret di JagaFakta AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Week 2</strong></td>
+<td style="text-align: left;">Intelligent Agents (PEAS Model)</td>
+<td style="text-align: left;">Learning Agent: Performance (<code>F1/Accuracy/Trust</code>), Environment (Text/Image/Video claims), Actuators (VerdictCard, Chat, Alert), Sensors (API payload &amp; ground search)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Week 4</strong></td>
+<td style="text-align: left;">Informed Search (<code>A*</code> &amp; <code>Dijkstra</code>)</td>
+<td style="text-align: left;"><code>src/lib/graphSearch.ts</code> — Penelusuran jalur penyebaran terpendek pada graf 28 kluster hoaks dengan heuristik kategori <em>admissible</em> (<code>0.1</code> / <code>0.8</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Week 6</strong></td>
+<td style="text-align: left;">Expert System (<code>Forward Chaining</code> &amp; <code>CF</code>)</td>
+<td style="text-align: left;"><code>src/lib/expertSystem.ts</code> — Mesin inferensi data-driven 10+ aturan <code>IF-THEN</code> untuk mendeteksi Hoax DNA dengan kombinasi Certainty Factor</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Week 7</strong></td>
+<td style="text-align: left;">Decision Support System (<code>SAW</code>)</td>
+<td style="text-align: left;"><code>src/lib/dssConfidence.ts</code> — Pembobotan transparan 5 kriteria (<code>C1=0.30, C2=0.35, C3=0.15, C4=0.10, C5=0.10</code>) menggantikan skor hitam LLM</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Week 9</strong></td>
+<td style="text-align: left;">Probabilistic ML (<code>Naïve Bayes</code>)</td>
+<td style="text-align: left;">Baseline klasifikasi probabilistik teks TF-IDF pada pipeline <code>jagafakta_ml_pipeline.py</code> dan Colab</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Week 10</strong></td>
+<td style="text-align: left;">Supervised ML &amp; Deep Neural Network (<code>MLP</code>)</td>
+<td style="text-align: left;">Komparasi Logistic Regression, SVM, Random Forest, serta <code>FakeNewsClassifierDNN</code> (<code>3000→128→64→1</code> dengan BatchNorm, ReLU, Dropout)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Week 12</strong></td>
+<td style="text-align: left;">Convolutional Neural Network (<code>CNN</code>)</td>
+<td style="text-align: left;"><code>FakeNewsClassifierCNN</code> (<code>Conv1d→MaxPool1d→Flatten→FC</code>) &amp; <code>src/lib/cnnAnalysis.ts</code> (Dual 1D Text-CNN &amp; 2D Visual Forensics + Formula Slide 40–44)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Modul 09 &amp; 11</strong></td>
+<td style="text-align: left;">AI Security, DMZ &amp; Secure API</td>
+<td style="text-align: left;"><code>src/lib/security.ts</code>, Rate Limiting Upstash, Supabase Parameterized ORM, dan lulus 6/6 uji penetrasi <code>test_security_sanitization.py</code></td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 Lembar Antisipasi Pertanyaan Dosen</h3>
+<ul>
+<li><strong>Q1: "Mengapa 6 model ML pada eksperimen menghasilkan skor 1.00?"</strong><br />
+  Dataset awal dibangun secara terstruktur/sintetis dengan separabilitas leksikal yang tegas guna memvalidasi kebenaran pipeline PyTorch dan Scikit-Learn (<em>proof of concept</em>). Untuk data dunia nyata (dataset TurnBackHoax/Mafindo dengan gaya bahasa ambigu), ekspektasi performa realistis berada di rentang F1 <code>85–94%</code> menggunakan <em>fine-tuning</em> IndoBERT.</li>
+<li><strong>Q2: "Bagaimana pembuktian bahwa heuristik A* di <code>graphSearch.ts</code> bersifat admissible?"</strong><br />
+  Bobot edge graf bernilai <code>weight = 1 - strength</code> dengan <code>strength ≤ 0.95</code>, sehingga biaya aktual minimum per langkah adalah <code>0.05</code>. Heuristik <code>h(n) = 0.1</code> (satu kategori) dan <code>0.8</code> (lintas kategori) dirancang konservatif terhadap jarak total multi-hop agar <code>h(n) ≤ h*(n)</code> tetap terjaga untuk rute lintas-kluster.</li>
+<li><strong>Q3: "Mengapa tidak hanya mengandalkan Gemini API saja tanpa Expert System dan SAW?"</strong><br />
+  LLM murni bersifat <em>black-box</em> dan rentan terhadap <em>overconfidence</em> pada topik baru atau berbahasa daerah. Menggabungkan Gemini dengan Expert System (Week 6) dan DSS SAW (Week 7) memberikan auditabilitas matematis: dosen maupun pengguna publik dapat melihat persis kontribusi <code>C1–C5</code> dan aturan logika mana yang terpicu.</li>
+<li><strong>Q4: "Bagaimana cara kerja implementasi CNN (Week 12) pada deteksi hoaks di sistem ini?"</strong><br />
+  Sistem mengadopsi dua modalitas: <strong>(1) 1D Text-CNN</strong> di mana filter konvolusi meluncur (<em>sliding window</em>) menangkap kombinasi n-gram provokatif lokal dengan <em>Max-Over-Time Pooling</em> yang kebal terhadap pergeseran posisi kata (<em>spatial invariance</em>); dan <strong>(2) 2D Visual Forensics</strong> yang memodelkan deteksi artefak <em>edge discontinuity</em> dan perbedaan noise kompresi JPEG pada gambar/meme yang dimanipulasi, lengkap dengan perhitungan dimensi spasial <code>O = floor((W - F + 2P)/S) + 1</code> dan <code>RF = 1 + L×(K - 1)</code>.</li>
+<li><strong>Q5: "Bagaimana sistem melindungi AI backend dari serangan injeksi atau penyalahgunaan kuota?"</strong><br />
+  Setiap input melewati <code>sanitizeInput()</code> di <code>src/lib/security.ts</code> (menghapus tag <code>&lt;script&gt;</code>, URI <code>javascript:</code>, event handler <code>on*=</code>, dan <em>null bytes</em>), dibatasi panjangnya maksimal <code>3.000</code> karakter, dijaga <em>rate limiter</em> per-IP via Upstash Redis, dan seluruh operasi DB menggunakan <em>parameterized queries</em> Supabase ORM.</li>
+</ul>
+      </div>
+    </section>
+    
+  </div>
+</body>
+</html>

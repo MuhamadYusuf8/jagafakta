@@ -1,5 +1,15 @@
 import { NextRequest } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
+// ── Graph Search Algorithms (Week 4 — Informed Search) ──────────────────────
+import {
+  detectSuperSpreaders,
+  dijkstra,
+  astar,
+  type SearchNode,
+  type SearchEdge,
+  type SuperSpreader,
+  type PathResult,
+} from "@/lib/graphSearch";
 
 export interface GraphNode {
   id: string;
@@ -24,6 +34,10 @@ export interface GraphData {
   edges: GraphEdge[];
   lastUpdated: string;
   totalChecks: number;
+  /** Super-Spreader nodes teratas (Dijkstra + Betweenness — Week 4) */
+  superSpreaders?: SuperSpreader[];
+  /** Jalur penyebaran jika diminta via query param */
+  pathResult?: PathResult;
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -126,6 +140,12 @@ export async function GET(_request: NextRequest) {
   try {
     let totalChecks = 0;
 
+    // Parse optional query params for path-finding
+    const url = new URL(_request.url);
+    const fromId = url.searchParams.get("from");
+    const toId = url.searchParams.get("to");
+    const algo = (url.searchParams.get("algo") || "astar") as "dijkstra" | "astar";
+
     // Try to fetch real data from Supabase
     let keywordFrequency: Record<string, number> = {};
     try {
@@ -162,11 +182,37 @@ export async function GET(_request: NextRequest) {
       ...e,
     }));
 
+    // ── Graph Search: Super-Spreader Detection (Week 4 — Dijkstra + Betweenness) ──
+    // Konversi ke SearchNode/SearchEdge: weight = 1 - strength (high strength = low cost)
+    const searchNodes: SearchNode[] = nodes.map((n) => ({
+      id: n.id,
+      label: n.label,
+      category: n.category,
+    }));
+    const searchEdges: SearchEdge[] = edges.map((e) => ({
+      source: e.source,
+      target: e.target,
+      weight: Math.max(0.05, 1 - e.strength), // inversely proportional to strength
+    }));
+
+    // Deteksi Top-5 Super-Spreader menggunakan Dijkstra + Betweenness Centrality
+    const superSpreaders = detectSuperSpreaders(searchNodes, searchEdges, 5);
+
+    // Opsional: jalankan path-finding jika from/to disediakan
+    let pathResult: PathResult | undefined;
+    if (fromId && toId) {
+      pathResult = algo === "dijkstra"
+        ? dijkstra(searchNodes, searchEdges, fromId, toId)
+        : astar(searchNodes, searchEdges, fromId, toId);
+    }
+
     const graphData: GraphData = {
       nodes,
       edges,
       lastUpdated: new Date().toISOString(),
       totalChecks: totalChecks || 1247,
+      superSpreaders,
+      ...(pathResult ? { pathResult } : {}),
     };
 
     return Response.json(graphData);

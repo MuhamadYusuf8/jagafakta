@@ -84,7 +84,7 @@ const SEED_CALENDAR: HoaxCalendarEvent[] = [
 
 async function generateAIPrediction(trending: TrendingTopic[]): Promise<string> {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
     const prompt = `Kamu adalah analis misinformasi senior untuk Indonesia. Berdasarkan topik hoaks yang sedang trending minggu ini:
 ${trending.map((t, i) => `${i + 1}. "${t.keyword}" (${t.count} kasus, ${t.delta > 0 ? "+" : ""}${t.delta}% dari minggu lalu)`).join("\n")}
 

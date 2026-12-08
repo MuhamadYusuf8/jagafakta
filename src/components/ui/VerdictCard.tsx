@@ -21,6 +21,7 @@ import ShareButton from "./ShareButton";
 import ChatMode from "./ChatMode";
 import HoaxDNA from "./HoaxDNA";
 import CommunityVoting from "./CommunityVoting";
+import CNNAnalyzer from "./CNNAnalyzer";
 
 interface VerdictCardProps {
   result: FactCheckResult;
@@ -121,10 +122,17 @@ export default function VerdictCard({ result }: VerdictCardProps) {
         )}
       </motion.div>
 
-      {/* 2. Confidence Meter */}
+      {/* 2. Confidence Meter (DSS SAW — Week 7) */}
       <motion.div variants={item} className="glass rounded-xl p-4">
-        <ConfidenceMeter score={result.confidence_score} />
+        <ConfidenceMeter score={result.confidence_score} dssBreakdown={result.dss_breakdown} />
       </motion.div>
+
+      {/* 2b. CNN ConvNet Analyzer (Deep Learning — Week 12) */}
+      {result.cnn_analysis && (
+        <motion.div variants={item}>
+          <CNNAnalyzer analysis={result.cnn_analysis} />
+        </motion.div>
+      )}
 
       {/* 3. Explanation */}
       <motion.div variants={item} className="glass rounded-xl p-4 sm:p-5 space-y-3">

@@ -82,10 +82,8 @@ const GENERATION_CONFIG = {
 
 // Model list in priority order — try the best model first, fallback to alternatives
 const MODEL_PRIORITY = [
-  "gemini-2.0-flash",
-  "gemini-1.5-flash",
-  "gemini-2.5-flash",
-  "gemini-2.5-flash-lite",
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
 ] as const;
 
 function createModel(modelName: string) {

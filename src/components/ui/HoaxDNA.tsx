@@ -90,7 +90,7 @@ export default function HoaxDNA({ dna }: HoaxDNAProps) {
         </div>
         <div>
           <h4 className="text-xs font-bold text-text-primary uppercase tracking-wider">Hoax DNA</h4>
-          <p className="text-[10px] text-text-muted">Pola manipulasi yang terdeteksi</p>
+          <p className="text-[10px] text-text-muted">Expert System · Forward Chaining — Week 6</p>
         </div>
       </div>
 
@@ -121,8 +121,16 @@ export default function HoaxDNA({ dna }: HoaxDNAProps) {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-semibold text-text-primary">{cfg.label}</span>
-                    <span className="text-[10px] font-bold" style={{ color: cfg.color }}>
-                      {item.confidence}%
+                    <span
+                      className="text-[10px] font-bold px-1.5 py-0.5 rounded border"
+                      style={{
+                        color: cfg.color,
+                        borderColor: `${cfg.color}40`,
+                        backgroundColor: `${cfg.color}15`,
+                      }}
+                      title="Certainty Factor (Metode Penalaran Ketidakpastian — Week 6)"
+                    >
+                      CF: {item.confidence}%
                     </span>
                   </div>
 
@@ -148,15 +156,19 @@ export default function HoaxDNA({ dna }: HoaxDNAProps) {
         })}
       </div>
 
-      {/* DNA Summary */}
-      <div className="mt-2 p-2.5 rounded-lg bg-purple-500/[0.04] border border-purple-500/10">
+      {/* DNA Summary & Inference Engine Footer */}
+      <div className="mt-2 p-2.5 rounded-lg bg-purple-500/[0.04] border border-purple-500/10 space-y-1">
         <p className="text-[10px] text-text-muted leading-relaxed">
           <span className="text-purple-400 font-bold">🧬 DNA Analysis:</span>{" "}
           Konten ini menunjukkan {sorted.length} pola manipulasi.
           {sorted[0] && (
-            <> Pola dominan: <strong className="text-text-primary">{DNA_CONFIG[sorted[0].pattern]?.label}</strong> ({sorted[0].confidence}%).</>
+            <> Pola dominan: <strong className="text-text-primary">{DNA_CONFIG[sorted[0].pattern]?.label}</strong> (Certainty Factor: {sorted[0].confidence}%).</>
           )}
         </p>
+        <div className="pt-1 border-t border-purple-500/10 flex items-center justify-between text-[9px] text-purple-300/80">
+          <span className="font-mono">Inference Engine: Forward Chaining Rule System</span>
+          <span className="text-[8px] bg-purple-500/15 px-1.5 py-0.5 rounded text-purple-300">Week 6 · AI Expert System</span>
+        </div>
       </div>
     </div>
   );

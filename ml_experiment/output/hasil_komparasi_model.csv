@@ -1,0 +1,7 @@
+Model,Accuracy,Precision,Recall,F1-Score,ROC-AUC
+Naïve Bayes (Week 9),1.0,1.0,1.0,1.0,1.0
+Logistic Regression (Week 10),1.0,1.0,1.0,1.0,1.0
+SVM - Linear Kernel (Week 10),1.0,1.0,1.0,1.0,1.0
+Random Forest (Week 10),1.0,1.0,1.0,1.0,1.0
+Deep Neural Network / MLP (Week 10 DNN),1.0,1.0,1.0,1.0,1.0
+Convolutional Neural Network (Week 12 CNN),1.0,1.0,1.0,1.0,1.0

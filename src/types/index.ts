@@ -27,6 +27,53 @@ export interface HoaxDNAItem {
   description: string;
 }
 
+// ── DSS Breakdown (SAW — Week 7) ────────────────────────────────────────────
+export interface DSSBreakdownItem {
+  criteriaId: string;
+  criteriaName: string;
+  rawScore: number;
+  normalizedScore: number;
+  weight: number;
+  weightedScore: number;
+}
+
+export interface DSSBreakdown {
+  finalScore: number;
+  interpretation: "sangat_tinggi" | "tinggi" | "sedang" | "rendah" | "sangat_rendah";
+  breakdown: DSSBreakdownItem[];
+}
+
+// ── CNN Analysis (Week 12 — Convolutional Neural Networks) ──────────────────
+export interface CNNLayerInfo {
+  name: string;
+  type: "CONV" | "POOL" | "FC" | "FLATTEN";
+  filterCount?: number;
+  kernelSize?: string;
+  stride?: number;
+  padding?: number;
+  inputShape: string;
+  outputShape: string;
+  paramsCount: number;
+  featureDescription: string;
+}
+
+export interface CNNAnalysisResult {
+  applied: boolean;
+  modelType: "Conv2D (Visual Forensics)" | "Conv1D (Text-CNN n-gram)";
+  receptiveField: number;
+  spatialInvarianceScore: number; // 0-100%
+  convConfidenceScore: number;    // 0-100%
+  totalParameters: number;
+  layers: CNNLayerInfo[];
+  detectedFeatures: string[];
+  formulaDetails: {
+    spatialDimensionFormula: string;
+    calculatedOutputSize: string;
+    receptiveFieldFormula: string;
+    paramsFormula: string;
+  };
+}
+
 // ── Fact Check Result ───────────────────────────────────────────────────────
 export interface FactCheckResult {
   id?: string;
@@ -43,6 +90,12 @@ export interface FactCheckResult {
   detected_language?: string;
   is_cached?: boolean;
   created_at?: string;
+  /** DSS SAW breakdown — transparansi metode Week 7 */
+  dss_breakdown?: DSSBreakdown;
+  /** Expert System source label (Week 6) */
+  expert_system_applied?: boolean;
+  /** CNN ConvNet Analysis — Deep Learning Week 12 */
+  cnn_analysis?: CNNAnalysisResult;
 }
 
 export interface FactCheckRecord extends FactCheckResult {

@@ -4,6 +4,17 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { rateLimiter, getCached, setCache } from "@/lib/redis";
 import { hashContent } from "@/lib/utils";
 import type { FactCheckResult } from "@/types";
+// ── AI Modules: Expert System (Week 6) & DSS SAW (Week 7) ──────────────────
+import { runHoaxDNAExpertSystem } from "@/lib/expertSystem";
+import {
+  calculateDSSConfidenceScore,
+  analyzeLinguisticNeutrality,
+  deriveHoaxDNAScore,
+  deriveSourceCredibility,
+} from "@/lib/dssConfidence";
+import { sanitizeInput } from "@/lib/security";
+// ── Deep Learning: Convolutional Neural Network (Week 12 — CNN) ────────────
+import { runCNNAnalysis } from "@/lib/cnnAnalysis";
 
 export async function POST(request: NextRequest) {
   try {
@@ -26,9 +37,13 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // 2. Request Validation
+    // 2. Request Validation + Input Sanitization (Modul 09 — Keamanan AI)
     const body = await request.json();
-    const { inputType, content, imageBase64, imageMimeType, videoUrl, videoBase64, videoMimeType } = body;
+    const { inputType, imageBase64, imageMimeType, videoUrl, videoBase64, videoMimeType } = body;
+    // Sanitasi input teks sebelum diproses (strip HTML, script injection, control chars)
+    const content: string | undefined = body.content
+      ? sanitizeInput(String(body.content))
+      : undefined;
 
     if (!inputType || !["text", "image", "video"].includes(inputType)) {
       return Response.json(
@@ -38,7 +53,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (inputType === "text") {
-      if (!content || typeof content !== "string" || content.trim().length === 0) {
+      if (!content || content.trim().length === 0) {
         return Response.json(
           { error: "Teks tidak boleh kosong." },
           { status: 400 }
@@ -98,7 +113,7 @@ export async function POST(request: NextRequest) {
     let result: FactCheckResult;
     try {
       if (inputType === "text") {
-        result = await analyzeContent("text", content, controller.signal);
+        result = await analyzeContent("text", content!, controller.signal);
       } else if (inputType === "image") {
         result = await analyzeContent(
           "image",
@@ -133,7 +148,61 @@ export async function POST(request: NextRequest) {
       clearTimeout(timeoutId);
     }
 
-    // 5. Save to Supabase
+    // 5. Expert System: Forward Chaining (Week 6) + DSS SAW (Week 7)
+    // ─────────────────────────────────────────────────────────────────
+    // Step A: Jalankan Expert System jika input adalah teks
+    let expertDNA = result.hoax_dna || [];
+    let expertSystemApplied = false;
+
+    if (inputType === "text" && content) {
+      const localDNA = runHoaxDNAExpertSystem(content);
+      if (localDNA.length > 0) {
+        // Merge: gabungkan hasil Gemini + Expert System lokal
+        // Prioritaskan Gemini, tambahkan pola lokal yang belum ada
+        const existingPatterns = new Set(expertDNA.map((d) => d.pattern));
+        const newFromExpert = localDNA.filter((d) => !existingPatterns.has(d.pattern));
+        expertDNA = [...expertDNA, ...newFromExpert];
+        expertSystemApplied = localDNA.length > 0;
+      }
+    }
+
+    // Step B: Hitung DSS Confidence Score (SAW — Week 7)
+    // V_i = Σ (w_j × r_ij) dengan 5 kriteria berbobot
+    const dssInput = {
+      sourceCredibility: deriveSourceCredibility(result.sources || [], result.verdict),
+      aiConfidenceScore: result.confidence_score,
+      linguisticNeutralityScore: inputType === "text" && content
+        ? analyzeLinguisticNeutrality(content)
+        : 60, // default netral untuk non-text
+      hoaxDNAScore: deriveHoaxDNAScore(expertDNA),
+      communityAgreementScore: 50, // default; nanti diisi dari Supabase voting
+    };
+    const dssResult = calculateDSSConfidenceScore(dssInput);
+
+    // Step C: Jalankan Convolutional Neural Network (CNN — Week 12)
+    const cnnAnalysis = runCNNAnalysis({
+      inputType,
+      content,
+      imageBase64,
+      imageMimeType,
+      verdict: result.verdict,
+    });
+
+    // Update result dengan output Expert System + DSS + CNN (Week 12)
+    result = {
+      ...result,
+      hoax_dna: expertDNA,
+      confidence_score: dssResult.finalScore, // ganti dengan skor DSS
+      dss_breakdown: {
+        finalScore: dssResult.finalScore,
+        interpretation: dssResult.interpretation,
+        breakdown: dssResult.breakdown,
+      },
+      expert_system_applied: expertSystemApplied,
+      cnn_analysis: cnnAnalysis,
+    };
+
+    // 6. Save to Supabase
     let dbRecord: { id: string } | null = null;
     try {
       const { data } = await supabaseAdmin
